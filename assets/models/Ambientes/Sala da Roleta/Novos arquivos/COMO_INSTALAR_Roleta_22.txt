@@ -1,0 +1,60 @@
+INVOKYR - SALA DA ROLETA mais realista (Script 22)
+==================================================
+
+O QUE VEM NESTA ENTREGA
+  - SonsDaRoleta.ogg ............ todos os sons novos num arquivo so (95 s)
+  - Roleta-Porta.glb ............ so as pecas novas: porta de duas folhas, escada e moldura do nicho
+  - invokyr_22_roleta.lua ....... o script da Command Bar
+  - Sala-da-Roleta-V2b.blend .... a sala inteira no Blender ja com a porta e a escada novas
+                                  (as pecas antigas ficaram na colecao "Antigo_Porta", desligada)
+
+PASSO A PASSO NO STUDIO
+  1. Abra o place e deixe o jogo PARADO (sem Play).
+
+  2. Suba o audio:
+     View > Asset Manager > botao Import (ou Bulk Import) > escolha SonsDaRoleta.ogg.
+     Quando terminar, clique com o botao direito no audio > Copy Asset ID.
+     (se o Roblox pedir permissao de uso na experiencia, aceite)
+
+  3. Importe a porta nova:
+     Home > Import 3D > escolha Roleta-Porta.glb.
+     Na janela do importador confira: Scale Unit = Stud, Scale = 1, e deixe as malhas SEPARADAS
+     (nao marque para juntar/merge). Clique em Import. Vai aparecer um modelo "Roleta-Porta"
+     no Workspace. Nao precisa mexer nele.
+
+  4. Abra o invokyr_22_roleta.lua, cole o ID do audio entre as aspas de SONS_ID
+     (ex.: SONS_ID = "1234567890",), copie o script inteiro, cole na Command Bar
+     (View > Command Bar) e aperte Enter.
+
+  5. No Output deve aparecer "INVOKYR 22: SALA DA ROLETA" com a Previa_SalaDaRoleta e a
+     SalaDaRoleta da biblioteca atualizadas. A importacao "Roleta-Porta" some do Workspace
+     (ela vai para o backup).
+
+  6. Teste: clique com o botao direito no chao do vestibulo de entrada da Previa_SalaDaRoleta >
+     Play Here (ou entre pela entrada normal), com o som ligado.
+
+O QUE MUDOU NA SALA
+  - Roda: cada pino de madeira passando pela lingueta faz um TOC grosso e a roda inteira ressoa
+    grave (mais forte e mais rapido quanto mais rapido ela gira). Enquanto gira, o eixo geme.
+    Na partida ouve-se a trava de ferro soltando; no fim, a sapata freando e o baque quando assenta.
+  - Durante o giro: o tablado e as vigas tremem, as correntes do teto chacoalham e cai cal do teto.
+  - Cada rodada comeca com um sino grave. Quando os simbolos somem, o mecanismo embaixo do
+    tablado comeca a engatilhar (tique-taque acelerando): e o tempo para achar a placa certa.
+  - Alcapoes: os trincos soltam, as tampas despencam e batem no batente, e sobe um bafo da lava.
+    Depois elas voltam rangendo e batem no lugar.
+  - Lava borbulhando no poco o tempo todo (baixinho la de cima). Quem cai faz um chiado de fritura.
+  - Saida: a ponte fica EM PE na frente da porta, presa por duas correntes. Quando o grupo vence,
+    ela desce nas correntes, bate no tablado, e so depois o ferrolho corre e as duas folhas da
+    porta abrem para dentro. Atras da porta tem um patamar e uma escada de pedra descendo para o
+    escuro (com uma luz fraca no alto). Ao pisar no primeiro degrau a tela escurece, voce ouve os
+    passos descendo e aparece no vestibulo de saida, ja no nivel dos corredores.
+  - A subida da entrada para o tablado tambem passa pela tela escura com passos.
+  - Os sons antigos (Roleta, Alcapao, Madeira, Tremor, Poeira) nao tocam mais. Nada foi apagado.
+
+VOLUMES
+  Se algum som ficar alto ou baixo demais, mude o numero dele em VOLUMES no comeco do script
+  e rode de novo (a porta nao e instalada duas vezes).
+
+BACKUP
+  ServerStorage > Invokyr_Backup > Roleta_22_<data>: a placa da porta antiga, o forro antigo do
+  nicho, o fundo entalhado, as duas colisoes antigas do nicho e o Desafio anterior (desligado).
