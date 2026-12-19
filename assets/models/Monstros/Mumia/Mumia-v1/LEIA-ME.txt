@@ -1,0 +1,76 @@
+MUMIA v1 - LEIA-ME
+==================
+
+COMO COLOCAR NO JOGO (escolha UM caminho)
+  A) Abra places/Jogo-V2-Mumia.rbxl. Ja vem com tudo: Mumia, roteiro do video com a cena dela,
+     e o tabuleiro com a ordem dos monstros. Feito a partir do Jogo-V2-Husband-v2.3.rbxl.
+  B) No seu place aberto (jogo PARADO):
+     1. Arraste Mumia.rbxmx para dentro do Studio (vira a pasta Invokyr_Mumia no Workspace).
+     2. Cole Instalar-Mumia.lua na Command Bar e aperte Enter.
+     3. Para a cena dela no video, cole tambem Husband-v2/Instalar-Husband-v2.4.lua.
+
+ONDE FICA
+  ServerScriptService > Mumia              cerebro (ver, ouvir, perseguir, golpe). Tabela CFG no topo.
+  StarterPlayerScripts > MumiaVisual       corpo, animacao, olhos e sons. Dados1..4 = a malha.
+  Invokyr_Tabuleiro: ORDEM_MONSTROS = {"Husband", "Mumia"}  -> rodada 1 Husband, rodada 2 em diante Mumia.
+
+COMPORTAMENTO
+  - Agachado: ela NAO te ve e NAO te ouve. Se voce se agacha durante a caca, ela vai ate onde
+    te viu por ultimo e fica farejando por uns 10 s.
+  - De pe: no cone a frente dela voce e notado (no escuro ate 26 studs; com a lanterna ate 62).
+    Lanterna na cara dela = nota na hora. Andar de pe faz barulho (22 studs), correr (52).
+    De pe colado nela (6 studs), ela sente mesmo de costas.
+  - Ao notar: para, vira para voce, os olhos acendem forte (clarao), grita e vem atras.
+  - Anda aos trancos: um passo com a perna boa e a outra se arrastando. Media de 6,8 studs/s na
+    caca (voce anda a 8, corre a 17). Rondando ela se arrasta a 2,3 e o facao raspa no chao.
+  - Golpe: a 5,6 studs ela ergue o facao (0,6 s, da para fugir) e desce na diagonal.
+    Errou = facao cortando o ar. Pegou = som de corte e 34 de dano (3 golpes matam).
+  - Teste no Studio: Play, va para um corredor e aperte M (ela aparece de costas). M de novo remove.
+
+SONS (precisa enviar ao Roblox, como os do Husband)
+  Mumia_Voz.ogg    grito (2), gemidos (2), rosnado antes do golpe
+  Mumia_Corpo.ogg  passos enfaixados, perna arrastando, facao no vento, corte na pele, facao raspando
+  Envie pelo Asset Manager, copie os IDs e cole em MumiaVisual > Properties > Attributes:
+  SomVoz e SomCorpo. Sem os IDs ela usa sons de reserva do Roblox (bem piores) e fica muda ao arrastar.
+
+MODO VIDEO
+  Cena 1 Husband -> Cena 2 Mumia -> Cena 3 Bailarina. N passa para a proxima.
+  Na cena 2 voce aparece na ponta do corredor; ela surge mais a frente, de costas, se arrasta para
+  longe e volta. Fique DE PE (com a lanterna acesa) para ela te notar; ela nota a ~30 studs, grita e
+  ataca. No video ela nao tira vida. Duracao: atributo VideoCena2Segundos do script Husband (50 s).
+
+AJUSTES
+  Mumia (servidor): CFG no topo (velocidades, dano, alcances de visao e audicao, tempo do golpe).
+  MumiaVisual: MATERIAIS (material de cada tipo), cores dos olhos (OLHO_APAGADO/ACESO/FLASH).
+
+DE ONDE VEIO
+  Malha exportada do mumia.blend (Blender 5.2, sem abrir a janela): reduzida para ~23 mil triangulos
+  (e ~10 mil na versao leve), cores procedurais assadas nos vertices, sombra de contato calculada.
+  O rastro de faixas de 3 m ficou de fora (atravessaria as paredes nas curvas).
+  Ferramentas: tools/mumia (exportar e montar), tools/audio/sons_mumia.py (sons).
+
+v1.1 (Atualizar-Mumia-v1.1.lua)
+  - Passos: pisada pesada no piso de madeira (calcanhar + sola + tabuas), mais baixos.
+  - Arrasto: atrito macio e grave (o v1 chiava como papel aluminio), bem mais baixo.
+  - Corte: pancada carnuda + estalo umido + tecido rasgando + lamina vibrando de leve.
+  - Olhos: a propria luz dos olhos brilha (bolas de luz na frente de cada olho; clarao ao te notar).
+    A luz em volta ficou pequena, so no rosto.
+  - Precisa do Mumia_Corpo_v2.ogg (ID novo). Mumia_Corpo.ogg e Mumia.rbxmx sao da v1.
+
+v1.2 (Atualizar-Mumia-v1.2.lua, depois do v1.1)
+  - Olhos refeitos: nucleo em forma de amendoa (ambar, centro quente), halo que se desfaz aos poucos,
+    tremor leve de brasa e fiapos de fumaca quente subindo quando ela caca. Texturas geradas no jogo
+    (EditableImage), nada para enviar. Ajuste em MumiaVisual: OLHO_APAGADO/ACESO/FLASH e o bloco "brilho".
+
+v1.3 (Atualizar-Mumia-v1.3.lua)
+  - Olhos fixos no rosto: sairam os fiapos de fumaca (pareciam antenas) e o halo nao muda mais de tamanho.
+  - Modo video, cena 2: ela nasce no fundo do corredor e vem se arrastando na sua direcao.
+
+v1.4 (Atualizar-Mumia-v1.4.lua; inclui a v1.3)
+  - Olhos firmes: cacando, o corpo quase nao pende e a cabeca trava em voce (olho varria >1 stud; agora <0,2).
+  - Modo video: Husband reage a ~20 studs (para, ri, atira sem dano); a Mumia percebe desde o inicio da cena.
+
+v1.5 (Video-no-Atrio-v1.5.lua) - modo video no Atrio
+  Cena 1: voce perto da entrada do Atrio, olhando para a lareira; o Husband entra pela porta oeste.
+  Cena 2: a Mumia entra pela porta leste (entre as colunas do arco).
+  Pontos medidos no place (soleiras da entrada e das portas). Sem Atrio, volta ao corredor.
