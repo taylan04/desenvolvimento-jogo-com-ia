@@ -1,0 +1,18 @@
+COZINHA — INVOKYR
+
+Base visual: arquitetura, portas, texturas e aparadores da Sala de Jantar existente.
+Inclui balcão, bancos, luminárias verdes, fogão antigo, coifa, mesa de preparo,
+prateleiras, louças e piso quadriculado. Módulo 3 x 5 células (33 x 55 studs).
+Não inclui o mezanino da referência; mantém o padrão térreo da mansão modular.
+
+1. Importe Cozinha.glb como Model, unidade Stud, escala 1, sem unir as malhas.
+2. Fora do Play, selecione o Model inteiro e execute Instalar-Cozinha.txt na Command Bar.
+3. A biblioteca fica em ServerStorage/Invokyr_Salas/Cozinha; a prévia no Workspace.
+4. Use Play Here perto da entrada da prévia para conferir a circulação.
+O instalador reutiliza a configuração de portas e os esconderijos dos aparadores.
+O gerador deve configurar as portas de cada cópia com Cozinha.ConfigurarPortas.
+Os pontos Invokyr_Esconderijo ficam ativos na peça da biblioteca; a prévia não gera totens.
+
+O arquivo Blender é editável; as texturas acompanham o GLB.
+Não alterei os arquivos originais da sua pasta Jogo.
+Não houve teste desta cozinha dentro do Roblox Studio nesta sessão.

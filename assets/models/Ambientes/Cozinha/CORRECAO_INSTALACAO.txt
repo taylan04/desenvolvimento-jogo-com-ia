@@ -1,0 +1,9 @@
+Correção de 22/11/2026: os 16 painéis Fecho estavam ocultos no Blender e foram omitidos da primeira exportação.
+
+1. Pare o Play.
+2. Importe novamente o Cozinha.glb deste pacote, em studs, escala 1 e mantendo as malhas separadas.
+3. Selecione a raiz inteira da NOVA importação e execute Instalar-Cozinha.txt atualizado.
+4. Após a mensagem de sucesso, confira Previa_Cozinha no Workspace. A importação branca/antiga que falhou pode ser removida manualmente depois de conferir a nova.
+
+O erro relatado ocorreu antes de criar a prévia e a peça na biblioteca. Não é preciso apagar ServerStorage/Invokyr_Salas nem as outras salas.
+O aviso CornerRadius pertence à interface do Studio e não é o erro que interrompeu a cozinha.

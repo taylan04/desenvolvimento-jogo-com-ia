@@ -1,0 +1,10 @@
+{
+  "meshes": 124,
+  "triangles": 51716,
+  "max_mesh_triangles": 4500,
+  "embedded_images": 20,
+  "required_meshes": 124,
+  "missing_required_meshes": [],
+  "closure_meshes": 16,
+  "studio_tested": false
+}
