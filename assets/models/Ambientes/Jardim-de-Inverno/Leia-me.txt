@@ -1,0 +1,12 @@
+﻿JARDIM DE INVERNO — REVISÃO 2
+Esta versão atualiza as malhas e as colisões. Importe o GLB novo e selecione a importação nova para executar o instalador. Ele substitui a prévia antiga na posição em que ela já estava e atualiza o modelo da biblioteca.
+Extraia os arquivos. No Studio, pare o Play e importe Jardim-de-Inverno.glb como Model, unidade Stud e escala 1. Preserve a hierarquia e as malhas separadas. Aguarde o instalador terminar antes de iniciar o Play.
+Selecione a raiz inteira do modelo no Explorer. Cole todo o conteúdo de Instalar-Jardim-de-Inverno.txt na Command Bar e execute.
+O instalador cria a biblioteca em ServerStorage > Invokyr_Salas > JardimDeInverno e a prévia em Workspace > Invokyr > Mansao > Salas, quando essa pasta existir.
+Use Play Here junto à entrada sul. A escada do lado esquerdo leva ao piso intermediário. Atravesse a galeria norte até a escada do lado direito para chegar ao terceiro piso.
+O instalador cria barreiras contínuas nos guarda-corpos e nas escadas. Cervo, fonte, vasos, fragmentos, troncos e raízes recebem colisão detalhada. Folhagem macia é decorativa.
+Há três bancadas com marcadores para futuros totens, uma por andar. Os portais norte e sul estão abertos para conexão aos corredores.
+55 × 55 studs, três pisos nas alturas 0, 12 e 24, cobertura até 42 studs. Encaixe_N e Encaixe_S no térreo. A conexão ao gerador deverá considerar a altura total.
+Abra Jardim-de-Inverno.blend para editar. As imagens são prévias renderizadas no Blender. A iluminação final depende do place e da lanterna.
+A validação inclui arquivos e volumes de passagem. O teste em Play no seu place é necessário para conferir a colisão calculada pelo Studio.
+Referência técnica de colisões https://create.roblox.com/docs/workspace/collisions

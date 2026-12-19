@@ -1,0 +1,146 @@
+-- Importe o GLB como Model em studs, selecione a raiz e execute em modo de edicao.
+local selection=game:GetService("Selection")
+local storage=game:GetService("ServerStorage")
+local tags=game:GetService("CollectionService")
+assert(not game:GetService("RunService"):IsRunning(),"Pare o teste antes de instalar.")
+local chosen=selection:Get()
+assert(#chosen==1 and chosen[1]:IsA("Model"),"Selecione o modelo completo da Jardim de Inverno.")
+local imported=chosen[1]
+assert(imported:IsDescendantOf(workspace) and not imported:GetAttribute("PecaInvokyr"),"Selecione a importacao nova.")
+local existing=storage:FindFirstChild("Invokyr_Salas")
+
+
+local room=Instance.new("Model")
+room.Name="JardimDeInverno"
+room:SetAttribute("PecaInvokyr",true)
+room:SetAttribute("CelulasX",5)
+room:SetAttribute("CelulasZ",5)
+room:SetAttribute("Tipo","Comum")
+local function folder(parent,name,kind)
+    local x=Instance.new(kind or "Folder")
+    x.Name=name
+    x.Parent=parent
+    return x
+end
+local function part(parent,name,cf,size,solid)
+    local p=Instance.new("Part")
+    p.Name=name
+    p.Size=size
+    p.CFrame=cf
+    p.Anchored=true
+    p.Transparency=1
+    p.CanCollide=solid
+    p.CanQuery=solid
+    p.CanTouch=false
+    p.CastShadow=false
+    p.Parent=parent
+    return p
+end
+local function at(x,y,z)
+    return CFrame.new(x,z,-y)
+end
+local visual=folder(room,"Visual")
+local root=part(room,"Origem",CFrame.identity,Vector3.one*.15,false)
+room.PrimaryPart=root
+local indexed={}
+local function key(s) return string.lower(s):gsub("[^a-z0-9]","") end
+for _,p in ipairs(imported:GetDescendants()) do
+    if p:IsA("MeshPart") then
+        indexed[key(p.Name)]=p
+        indexed[key(p.Parent.Name):gsub("node$","")]=p
+    end
+end
+local previousLibrary=existing and existing:FindFirstChild("JardimDeInverno")
+local destination=workspace:FindFirstChild("Invokyr")
+destination=destination and destination:FindFirstChild("Mansao")
+destination=destination and destination:FindFirstChild("Salas") or workspace
+local previousPreview=destination:FindFirstChild("Previa_JardimDeInverno") or workspace:FindFirstChild("Previa_JardimDeInverno")
+for _,old in pairs({previousLibrary,previousPreview}) do
+ assert(old:IsA("Model") and old:GetAttribute("PecaInvokyr") and old:FindFirstChild("Colisao"),"Outro objeto usa o nome reservado ao jardim.")
+end
+
+local south=assert(indexed.limiarsulcalcario,"Selecione o jardim inteiro, com todas as malhas.")
+local north=assert(indexed.limiarnortecalcario,"Limiar norte ausente.")
+local delta=north.Position-south.Position
+assert(math.abs(delta.Magnitude-53.5)<.2 and math.abs(delta.Y)<.12,"Use Stud, escala 1, modelo em pé.")
+local center=(north.Position+south.Position)*.5-Vector3.yAxis*.06
+local source=CFrame.lookAt(center,center+delta)
+room:SetAttribute("Altura",43)
+room:SetAttribute("VersaoJardim",2)
+room:SetAttribute("Andares",3)
+room:SetAttribute("Escuridao",.78)
+room:SetAttribute("Exposicao",-.4)
+local function solidMesh(name)
+ return name:match("^Cervo") or name:match("^Arvore") or name:match("^Raizes")
+  or name:match("^Fonte__") or name:match("^Fragmentos") or name:match("__Ceramica$")
+  or name:match("^Estufa__") or name:match("^Pilarete")
+end
+for _,name in ipairs({"Piso__PedraVelha","Piso__Calcario","Galeria1__PedraVelha","Galeria1__Patina","Galeria1__Ferro","Galeria2__PedraVelha","Galeria2__Patina","Galeria2__Ferro","ParedeN__Reboco","ParedeN__Calcario","ParedeN__Patina","PilareteN-22__Calcario","PilareteN-11__Calcario","PilareteN11__Calcario","PilareteN22__Calcario","ParedeS__Reboco","ParedeS__Calcario","ParedeS__Patina","PilareteS-22__Calcario","PilareteS-11__Calcario","PilareteS11__Calcario","PilareteS22__Calcario","ParedeL__Reboco","ParedeL__Patina","PilareteL-22__Calcario","PilareteL-11__Calcario","PilareteL0__Calcario","PilareteL11__Calcario","PilareteL22__Calcario","ParedeO__Reboco","ParedeO__Patina","PilareteO-22__Calcario","PilareteO-11__Calcario","PilareteO0__Calcario","PilareteO11__Calcario","PilareteO22__Calcario","LimiarSul__Calcario","LimiarNorte__Calcario","Estufa__Patina","Fonte__PedraVelha","Fonte__Calcario","CervoCorpo__PedraVelha","CervoFraturas__Calcario","CervoGalhadas__PedraVelha","CervoGalhadas__Calcario","CervoDetalhes__Terra","CervoDestrocos__PedraVelha","Fragmentos__Calcario","Fragmentos__PedraVelha","MusgoNaFonte0__FolhaClara","MusgoNaFonte0__Folha","MusgoNaFonte1__FolhaClara","MusgoNaFonte1__Folha","MusgoNaFonte2__FolhaClara","MusgoNaFonte2__Folha","MusgoNaFonte3__FolhaClara","MusgoNaFonte3__Folha","MusgoNaFonte3__Fuligem","HeraNoCervo__Nogueira","HeraNoCervo__Folha","Samambaias0__FolhaClara","Samambaias0__Folha","Samambaias1__FolhaClara","Samambaias1__Folha","Samambaias2__FolhaClara","Samambaias2__Folha","Samambaias3__FolhaClara","Samambaias3__Folha","Samambaias4__FolhaClara","Samambaias4__Folha","Samambaias5__FolhaClara","Samambaias5__Folha","Samambaias6__FolhaClara","Samambaias6__Folha","Samambaias7__FolhaClara","Samambaias7__Folha","Heras0_0__Nogueira","Heras0_0__Folha","Heras0_1__Nogueira","Heras0_1__Folha","Heras0_2__Nogueira","Heras0_2__Folha","Heras0_3__Nogueira","Heras0_3__Folha","Vasos0_0__Ceramica","Vasos0_0__FolhaClara","Vasos0_0__Folha","Vasos0_1__Ceramica","Vasos0_1__FolhaClara","Vasos0_1__Folha","Vasos0_2__Ceramica","Vasos0_2__FolhaClara","Vasos0_2__Folha","Vasos0_3__Ceramica","Vasos0_3__FolhaClara","Vasos0_3__Folha","Heras1_0__Nogueira","Heras1_0__Folha","Heras1_1__Nogueira","Heras1_1__Folha","Heras1_2__Nogueira","Heras1_2__Folha","Heras1_3__Nogueira","Heras1_3__Folha","Vasos1_0__Ceramica","Vasos1_0__FolhaClara","Vasos1_0__Folha","Vasos1_1__Ceramica","Vasos1_1__FolhaClara","Vasos1_1__Folha","Vasos1_2__Ceramica","Vasos1_2__FolhaClara","Vasos1_2__Folha","Vasos1_3__Ceramica","Vasos1_3__FolhaClara","Vasos1_3__Folha","Arvore-1__Nogueira","Copa-1_0__FolhaClara","Copa-1_0__Folha","Copa-1_1__FolhaClara","Copa-1_1__Folha","Copa-1_2__FolhaClara","Copa-1_2__Folha","Copa-1_3__FolhaClara","Copa-1_3__Folha","Copa-1_4__FolhaClara","Copa-1_4__Folha","Copa-1_5__FolhaClara","Copa-1_5__Folha","Copa-1_6__FolhaClara","Copa-1_6__Folha","Copa-1_7__FolhaClara","Copa-1_7__Folha","Copa-1_8__FolhaClara","Copa-1_8__Folha","Arvore1__Nogueira","Copa1_0__FolhaClara","Copa1_0__Folha","Copa1_1__FolhaClara","Copa1_1__Folha","Copa1_2__FolhaClara","Copa1_2__Folha","Copa1_3__FolhaClara","Copa1_3__Folha","Copa1_4__FolhaClara","Copa1_4__Folha","Copa1_5__FolhaClara","Copa1_5__Folha","Copa1_6__FolhaClara","Copa1_6__Folha","Copa1_7__FolhaClara","Copa1_7__Folha","Copa1_8__FolhaClara","Copa1_8__Folha","HeraParedeN0__Nogueira","HeraParedeN0__FolhaClara","HeraParedeN0__Folha","HeraParedeN1__Nogueira","HeraParedeN1__FolhaClara","HeraParedeN1__Folha","HeraParedeN2__Nogueira","HeraParedeN2__FolhaClara","HeraParedeN2__Folha","HeraParedeN3__Nogueira","HeraParedeN3__FolhaClara","HeraParedeN3__Folha","HeraParedeN4__Nogueira","HeraParedeN4__FolhaClara","HeraParedeN4__Folha","HeraParedeN5__Nogueira","HeraParedeN5__FolhaClara","HeraParedeN5__Folha","HeraParedeN6__Nogueira","HeraParedeN6__FolhaClara","HeraParedeN6__Folha","HeraParedeN7__Nogueira","HeraParedeN7__FolhaClara","HeraParedeN7__Folha","HeraParedeN8__Nogueira","HeraParedeN8__FolhaClara","HeraParedeN8__Folha","HeraParedeN9__Nogueira","HeraParedeN9__FolhaClara","HeraParedeN9__Folha","RebocoCaidoN0__Terra","RebocoCaidoN0__PedraVelha","RebocoCaidoN1__Terra","RebocoCaidoN1__PedraVelha","RebocoCaidoN2__Terra","RebocoCaidoN2__PedraVelha","RebocoCaidoN3__Terra","RebocoCaidoN3__PedraVelha","RebocoCaidoN4__Terra","RebocoCaidoN4__PedraVelha","RebocoCaidoN5__Terra","RebocoCaidoN5__PedraVelha","RebocoCaidoN6__Terra","RebocoCaidoN6__PedraVelha","RebocoCaidoN7__Terra","RebocoCaidoN7__PedraVelha","RebocoCaidoN8__Terra","RebocoCaidoN8__PedraVelha","RebocoCaidoN9__Terra","RebocoCaidoN9__PedraVelha","FissurasN__Terra","HeraParedeS0__Nogueira","HeraParedeS0__FolhaClara","HeraParedeS0__Folha","HeraParedeS1__Nogueira","HeraParedeS1__FolhaClara","HeraParedeS1__Folha","HeraParedeS2__Nogueira","HeraParedeS2__FolhaClara","HeraParedeS2__Folha","HeraParedeS3__Nogueira","HeraParedeS3__FolhaClara","HeraParedeS3__Folha","HeraParedeS4__Nogueira","HeraParedeS4__FolhaClara","HeraParedeS4__Folha","HeraParedeS5__Nogueira","HeraParedeS5__FolhaClara","HeraParedeS5__Folha","HeraParedeS6__Nogueira","HeraParedeS6__FolhaClara","HeraParedeS6__Folha","HeraParedeS7__Nogueira","HeraParedeS7__FolhaClara","HeraParedeS7__Folha","HeraParedeS8__Nogueira","HeraParedeS8__FolhaClara","HeraParedeS8__Folha","HeraParedeS9__Nogueira","HeraParedeS9__FolhaClara","HeraParedeS9__Folha","RebocoCaidoS0__Terra","RebocoCaidoS0__PedraVelha","RebocoCaidoS1__Terra","RebocoCaidoS1__PedraVelha","RebocoCaidoS2__Terra","RebocoCaidoS2__PedraVelha","RebocoCaidoS3__Terra","RebocoCaidoS3__PedraVelha","RebocoCaidoS4__Terra","RebocoCaidoS4__PedraVelha","RebocoCaidoS5__Terra","RebocoCaidoS5__PedraVelha","RebocoCaidoS6__Terra","RebocoCaidoS6__PedraVelha","RebocoCaidoS7__Terra","RebocoCaidoS7__PedraVelha","RebocoCaidoS8__Terra","RebocoCaidoS8__PedraVelha","RebocoCaidoS9__Terra","RebocoCaidoS9__PedraVelha","FissurasS__Terra","HeraParedeL0__Nogueira","HeraParedeL0__FolhaClara","HeraParedeL0__Folha","HeraParedeL1__Nogueira","HeraParedeL1__FolhaClara","HeraParedeL1__Folha","HeraParedeL2__Nogueira","HeraParedeL2__FolhaClara","HeraParedeL2__Folha","HeraParedeL3__Nogueira","HeraParedeL3__FolhaClara","HeraParedeL3__Folha","HeraParedeL4__Nogueira","HeraParedeL4__FolhaClara","HeraParedeL4__Folha","HeraParedeL5__Nogueira","HeraParedeL5__FolhaClara","HeraParedeL5__Folha","HeraParedeL6__Nogueira","HeraParedeL6__FolhaClara","HeraParedeL6__Folha","HeraParedeL7__Nogueira","HeraParedeL7__FolhaClara","HeraParedeL7__Folha","HeraParedeL8__Nogueira","HeraParedeL8__FolhaClara","HeraParedeL8__Folha","HeraParedeL9__Nogueira","HeraParedeL9__FolhaClara","HeraParedeL9__Folha","RebocoCaidoL0__Terra","RebocoCaidoL0__PedraVelha","RebocoCaidoL1__Terra","RebocoCaidoL1__PedraVelha","RebocoCaidoL2__Terra","RebocoCaidoL2__PedraVelha","RebocoCaidoL3__Terra","RebocoCaidoL3__PedraVelha","RebocoCaidoL4__Terra","RebocoCaidoL4__PedraVelha","RebocoCaidoL5__Terra","RebocoCaidoL5__PedraVelha","RebocoCaidoL6__Terra","RebocoCaidoL6__PedraVelha","RebocoCaidoL7__Terra","RebocoCaidoL7__PedraVelha","RebocoCaidoL8__Terra","RebocoCaidoL8__PedraVelha","RebocoCaidoL9__Terra","RebocoCaidoL9__PedraVelha","FissurasL__Terra","HeraParedeO0__Nogueira","HeraParedeO0__FolhaClara","HeraParedeO0__Folha","HeraParedeO1__Nogueira","HeraParedeO1__FolhaClara","HeraParedeO1__Folha","HeraParedeO2__Nogueira","HeraParedeO2__FolhaClara","HeraParedeO2__Folha","HeraParedeO3__Nogueira","HeraParedeO3__FolhaClara","HeraParedeO3__Folha","HeraParedeO4__Nogueira","HeraParedeO4__FolhaClara","HeraParedeO4__Folha","HeraParedeO5__Nogueira","HeraParedeO5__FolhaClara","HeraParedeO5__Folha","HeraParedeO6__Nogueira","HeraParedeO6__FolhaClara","HeraParedeO6__Folha","HeraParedeO7__Nogueira","HeraParedeO7__FolhaClara","HeraParedeO7__Folha","HeraParedeO8__Nogueira","HeraParedeO8__FolhaClara","HeraParedeO8__Folha","HeraParedeO9__Nogueira","HeraParedeO9__FolhaClara","HeraParedeO9__Folha","RebocoCaidoO0__Terra","RebocoCaidoO0__PedraVelha","RebocoCaidoO1__Terra","RebocoCaidoO1__PedraVelha","RebocoCaidoO2__Terra","RebocoCaidoO2__PedraVelha","RebocoCaidoO3__Terra","RebocoCaidoO3__PedraVelha","RebocoCaidoO4__Terra","RebocoCaidoO4__PedraVelha","RebocoCaidoO5__Terra","RebocoCaidoO5__PedraVelha","RebocoCaidoO6__Terra","RebocoCaidoO6__PedraVelha","RebocoCaidoO7__Terra","RebocoCaidoO7__PedraVelha","RebocoCaidoO8__Terra","RebocoCaidoO8__PedraVelha","RebocoCaidoO9__Terra","RebocoCaidoO9__PedraVelha","FissurasO__Terra","CanteiroGaleria0_0__FolhaClara","CanteiroGaleria0_0__Folha","CanteiroGaleria0_1__FolhaClara","CanteiroGaleria0_1__Folha","CanteiroGaleria0_2__FolhaClara","CanteiroGaleria0_2__Folha","CanteiroGaleria0_3__FolhaClara","CanteiroGaleria0_3__Folha","CanteiroGaleria0_4__FolhaClara","CanteiroGaleria0_4__Folha","CortinaHera0_0__Nogueira","CortinaHera0_0__Folha","CortinaHera0_1__Nogueira","CortinaHera0_1__Folha","CortinaHera0_2__Nogueira","CortinaHera0_2__Folha","CortinaHera0_3__Nogueira","CortinaHera0_3__Folha","CortinaHera0_4__Nogueira","CortinaHera0_4__Folha","CortinaHera0_5__Nogueira","CortinaHera0_5__Folha","CanteiroGaleria1_0__FolhaClara","CanteiroGaleria1_0__Folha","CanteiroGaleria1_1__FolhaClara","CanteiroGaleria1_1__Folha","CanteiroGaleria1_2__FolhaClara","CanteiroGaleria1_2__Folha","CanteiroGaleria1_3__FolhaClara","CanteiroGaleria1_3__Folha","CanteiroGaleria1_4__FolhaClara","CanteiroGaleria1_4__Folha","CortinaHera1_0__Nogueira","CortinaHera1_0__Folha","CortinaHera1_1__Nogueira","CortinaHera1_1__Folha","CortinaHera1_2__Nogueira","CortinaHera1_2__Folha","CortinaHera1_3__Nogueira","CortinaHera1_3__Folha","CortinaHera1_4__Nogueira","CortinaHera1_4__Folha","CortinaHera1_5__Nogueira","CortinaHera1_5__Folha","Raizes-1__Nogueira","Raizes1__Nogueira","HeraCobertura0__Nogueira","HeraCobertura0__Folha","HeraCobertura1__Nogueira","HeraCobertura1__Folha","HeraCobertura2__Nogueira","HeraCobertura2__Folha","HeraCobertura3__Nogueira","HeraCobertura3__Folha","Bancada0__Nogueira","Bancada1__Nogueira","Bancada2__Nogueira"}) do
+    local src=assert(indexed[key(name)],"Faltou "..name..". Importe todas as malhas sem unir.")
+    local p=src:Clone()
+    p.Name=name
+    p.CFrame=source:ToObjectSpace(src.CFrame)
+    p.Anchored=true
+    p.CanCollide=solidMesh(name)~=nil
+    p.CanQuery=true
+    p.CanTouch=false
+    if name:match("__Chama$") then p.Material=Enum.Material.Neon end
+    p.DoubleSided=true
+    if p.CanCollide then p.CollisionFidelity=Enum.CollisionFidelity.PreciseConvexDecomposition end
+    p.Parent=visual
+end
+local colliders=folder(room,"Colisao")
+for i,row in ipairs({{"Piso",0.0,0.0,-0.35,55.0,55.0,0.5,0.0},{"Galeria1",0.0,-22.75,11.75,53.0,7.5,0.5,0.0},{"Galeria1",0.0,22.75,11.75,53.0,7.5,0.5,0.0},{"Galeria1",22.75,0.0,11.75,7.5,38,0.5,0.0},{"Guarda",0.0,-19.0,13.7,38.0,0.24,3.4,0.0},{"Guarda",0.0,19.0,13.7,38.0,0.24,3.4,0.0},{"Guarda",-19.0,0.0,13.7,38.0,0.24,3.4,90.0},{"Guarda",19.0,0.0,13.7,38.0,0.24,3.4,90.0},{"Galeria1",-22.75,-18.36667,0.2,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,-17.1,0.6,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,-15.83333,1.0,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,-14.56667,1.4,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,-13.3,1.8,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,-12.03333,2.2,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,-10.76667,2.6,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,-9.5,3.0,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,-8.23333,3.4,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,-6.96667,3.8,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,-5.7,4.2,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,-4.43333,4.6,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,-3.16667,5.0,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,-1.9,5.4,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,-0.63333,5.8,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,0.63333,6.2,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,1.9,6.6,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,3.16667,7.0,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,4.43333,7.4,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,5.7,7.8,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,6.96667,8.2,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,8.23333,8.6,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,9.5,9.0,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,10.76667,9.4,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,12.03333,9.8,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,13.3,10.2,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,14.56667,10.6,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,15.83333,11.0,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,17.1,11.4,7.4,1.26667,0.4,0.0},{"Galeria1",-22.75,18.36667,11.8,7.4,1.26667,0.4,0.0},{"CorrimaoEscada",-19.15,-18.36667,1.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,-18.36667,1.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,-17.1,2.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,-17.1,2.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,-15.83333,2.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,-15.83333,2.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,-14.56667,3.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,-14.56667,3.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,-13.3,3.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,-13.3,3.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,-12.03333,3.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,-12.03333,3.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,-10.76667,4.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,-10.76667,4.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,-9.5,4.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,-9.5,4.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,-8.23333,5.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,-8.23333,5.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,-6.96667,5.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,-6.96667,5.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,-5.7,5.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,-5.7,5.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,-4.43333,6.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,-4.43333,6.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,-3.16667,6.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,-3.16667,6.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,-1.9,7.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,-1.9,7.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,-0.63333,7.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,-0.63333,7.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,0.63333,7.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,0.63333,7.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,1.9,8.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,1.9,8.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,3.16667,8.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,3.16667,8.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,4.43333,9.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,4.43333,9.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,5.7,9.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,5.7,9.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,6.96667,9.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,6.96667,9.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,8.23333,10.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,8.23333,10.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,9.5,10.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,9.5,10.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,10.76667,11.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,10.76667,11.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,12.03333,11.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,12.03333,11.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,13.3,11.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,13.3,11.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,14.56667,12.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,14.56667,12.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,15.83333,12.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,15.83333,12.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,17.1,13.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,17.1,13.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",-19.15,18.36667,13.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",-26.3,18.36667,13.45,0.34,1.28167,3.3,0},{"Galeria2",0.0,-22.75,23.75,53.0,7.5,0.5,0.0},{"Galeria2",0.0,22.75,23.75,53.0,7.5,0.5,0.0},{"Galeria2",-22.75,0.0,23.75,7.5,38,0.5,0.0},{"Guarda",0.0,-19.0,25.7,38.0,0.24,3.4,0.0},{"Guarda",0.0,19.0,25.7,38.0,0.24,3.4,0.0},{"Guarda",-19.0,0.0,25.7,38.0,0.24,3.4,90.0},{"Guarda",19.0,0.0,25.7,38.0,0.24,3.4,90.0},{"Galeria2",22.75,18.36667,12.2,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,17.1,12.6,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,15.83333,13.0,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,14.56667,13.4,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,13.3,13.8,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,12.03333,14.2,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,10.76667,14.6,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,9.5,15.0,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,8.23333,15.4,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,6.96667,15.8,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,5.7,16.2,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,4.43333,16.6,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,3.16667,17.0,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,1.9,17.4,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,0.63333,17.8,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,-0.63333,18.2,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,-1.9,18.6,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,-3.16667,19.0,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,-4.43333,19.4,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,-5.7,19.8,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,-6.96667,20.2,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,-8.23333,20.6,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,-9.5,21.0,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,-10.76667,21.4,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,-12.03333,21.8,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,-13.3,22.2,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,-14.56667,22.6,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,-15.83333,23.0,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,-17.1,23.4,7.4,1.26667,0.4,0.0},{"Galeria2",22.75,-18.36667,23.8,7.4,1.26667,0.4,0.0},{"CorrimaoEscada",19.15,-18.36667,25.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,-18.36667,25.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,-17.1,25.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,-17.1,25.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,-15.83333,24.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,-15.83333,24.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,-14.56667,24.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,-14.56667,24.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,-13.3,23.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,-13.3,23.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,-12.03333,23.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,-12.03333,23.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,-10.76667,23.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,-10.76667,23.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,-9.5,22.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,-9.5,22.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,-8.23333,22.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,-8.23333,22.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,-6.96667,21.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,-6.96667,21.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,-5.7,21.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,-5.7,21.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,-4.43333,21.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,-4.43333,21.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,-3.16667,20.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,-3.16667,20.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,-1.9,20.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,-1.9,20.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,-0.63333,19.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,-0.63333,19.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,0.63333,19.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,0.63333,19.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,1.9,19.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,1.9,19.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,3.16667,18.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,3.16667,18.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,4.43333,18.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,4.43333,18.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,5.7,17.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,5.7,17.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,6.96667,17.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,6.96667,17.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,8.23333,17.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,8.23333,17.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,9.5,16.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,9.5,16.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,10.76667,16.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,10.76667,16.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,12.03333,15.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,12.03333,15.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,13.3,15.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,13.3,15.45,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,14.56667,15.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,14.56667,15.05,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,15.83333,14.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,15.83333,14.65,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,17.1,14.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,17.1,14.25,0.34,1.28167,3.3,0},{"CorrimaoEscada",19.15,18.36667,13.85,0.34,1.28167,3.3,0},{"CorrimaoEscada",26.3,18.36667,13.85,0.34,1.28167,3.3,0},{"ParedeN",-15.5,27.0,18.0,24.0,1,36,0.0},{"ParedeN",15.5,27.0,18.0,24.0,1,36,0.0},{"ParedeN",0.0,27.0,22.7,7.0,1,26.6,0.0},{"ParedeS",-15.5,-27.0,18.0,24.0,1,36,0.0},{"ParedeS",15.5,-27.0,18.0,24.0,1,36,0.0},{"ParedeS",0.0,-27.0,22.7,7.0,1,26.6,0.0},{"ParedeL",27.0,0.0,18.0,55.0,1,36,90.0},{"ParedeO",-27.0,0.0,18.0,55.0,1,36,90.0},{"Bancada0",-13.0,23.0,1.45,0.26,2,2.9,0.0},{"Bancada0",-9.0,23.0,1.45,0.26,2,2.9,0.0},{"Bancada0",-11.0,23.0,3.025,4.8,2.4,0.25,0.0},{"Bancada0",-11.0,23.0,0.7,4.6,2,0.2,0.0},{"Bancada1",-13.0,23.0,13.45,0.26,2,2.9,0.0},{"Bancada1",-9.0,23.0,13.45,0.26,2,2.9,0.0},{"Bancada1",-11.0,23.0,15.025,4.8,2.4,0.25,0.0},{"Bancada1",-11.0,23.0,12.7,4.6,2,0.2,0.0},{"Bancada2",-13.0,23.0,25.45,0.26,2,2.9,0.0},{"Bancada2",-9.0,23.0,25.45,0.26,2,2.9,0.0},{"Bancada2",-11.0,23.0,27.025,4.8,2.4,0.25,0.0},{"Bancada2",-11.0,23.0,24.7,4.6,2,0.2,0.0}}) do
+    part(colliders,"COL_"..i,at(row[2],row[3],row[4])*CFrame.Angles(0,math.rad(row[8]),0),Vector3.new(row[5],row[7],row[6]),true)
+end
+local places=folder(room,"Esconderijos")
+for _,v in ipairs({{"Bancada0",-11,23,3.16},{"Bancada1",-11,23,15.16},{"Bancada2",-11,23,27.16}}) do
+    local p=part(places,"Totem_"..v[1],at(v[2],v[3],v[4]),Vector3.new(2.2,.1,2.1),false)
+    tags:AddTag(p,"Invokyr_Esconderijo")
+end
+local lights=folder(room,"Luzes")
+for _,v in ipairs({{"Luar0",1,1,10,172,201,183,1.0,26},{"Luar1",1,1,22,172,201,183,1.0,26},{"Luar2",1,1,34,172,201,183,1.0,26},{"Entrada",0,-24,7,234,185,120,0.6,15},{"Cervo",0,-4,14,165,194,187,1.2,22}}) do
+    local p=part(lights,v[1],at(v[2],v[3],v[4]),Vector3.one*.1,false)
+    local l=Instance.new("PointLight")
+    l.Color=Color3.fromRGB(v[5],v[6],v[7])
+    l.Range=v[9]
+    l.Shadows=true
+    l.Brightness=v[8]
+    l.Parent=p
+end
+
+local sockets=folder(room,"Encaixes")
+local anchor=part(sockets,"AncoraEncaixes",CFrame.identity,Vector3.one*.1,false)
+for _,side in ipairs({"N","S"}) do
+ local a=folder(anchor,"Encaixe_"..side,"Attachment")
+ a.CFrame=CFrame.new(0,0,side=="N" and -27.5 or 27.5)*CFrame.Angles(0,side=="S" and math.pi or 0,0)
+end
+local preview=room:Clone()
+preview.Name="Previa_JardimDeInverno"
+local destino=workspace:FindFirstChild("Invokyr")
+destino=destino and destino:FindFirstChild("Mansao")
+destino=destino and destino:FindFirstChild("Salas") or workspace
+
+local x,z=1300,154
+local free=previousPreview~=nil
+while not free do
+ free=true
+ for _,other in ipairs(destino:GetChildren()) do
+  if other:IsA("Model") and other:FindFirstChildWhichIsA("BasePart",true) then
+   local cf,size=other:GetBoundingBox()
+   local dx=math.abs(cf.RightVector.X)*size.X+math.abs(cf.UpVector.X)*size.Y+math.abs(cf.LookVector.X)*size.Z
+   local dz=math.abs(cf.RightVector.Z)*size.X+math.abs(cf.UpVector.Z)*size.Y+math.abs(cf.LookVector.Z)*size.Z
+   if math.abs(cf.X-x)<dx/2+35 and math.abs(cf.Z-z)<dz/2+35 then free=false;break end
+  end
+ end
+ if not free then x=x+77 end
+end
+preview:PivotTo(previousPreview and previousPreview:GetPivot() or CFrame.new(x,.594,z))
+room.Parent=existing or folder(storage,"Invokyr_Salas")
+preview.Parent=previousPreview and previousPreview.Parent or destino
+if previousLibrary then previousLibrary:Destroy() end
+if previousPreview then previousPreview:Destroy() end
+imported:Destroy()
+selection:Set({preview})
+workspace.CurrentCamera.CFrame=preview:GetPivot()*CFrame.lookAt(Vector3.new(2,7,24),Vector3.new(0,13,-3))
+print("[INVOKYR] Jardim de Inverno instalado. Use Play Here junto ao arco sul. Escada oeste para o segundo piso; escada leste para o terceiro.")
