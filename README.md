@@ -1,5 +1,5 @@
 
-# Jumanji Roblox
+# Game
 
 Jogo de terror e aventura cooperativa desenvolvido no Roblox.
 
