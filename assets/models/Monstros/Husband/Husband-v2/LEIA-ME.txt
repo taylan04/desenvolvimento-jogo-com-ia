@@ -1,0 +1,111 @@
+HUSBAND v2 - andar furtivo, IA nova, passos e risada novos
+==========================================================
+
+ARQUIVOS
+  Husband_Voz.ogg          as 3 risadas (longa, contida e arfada), voz masculina grave e rasgada
+  Husband_Corpo.ogg        6 pisadas de bota no assoalho, fungada, ferrolho do rifle e tiro
+  Instalar-Husband-v2.lua  instalador para a Command Bar (alternativa ao arquivo pronto)
+  places/Jogo-V2-Husband-v2.rbxl   o place ja com o Husband v2 (copia; o original nao foi mexido)
+
+Os sons foram sintetizados do zero (nao sao gravacoes de ninguem), entao podem ser publicados sem problema.
+
+COMO USAR (escolha UM caminho)
+  A) Arquivo pronto: feche o place atual no Studio e abra places/Jogo-V2-Husband-v2.rbxl.
+     ATENCAO: ele foi feito a partir do Jogo-V2-Husband-Corrigido.rbxl salvo as 18:05 de 18/12.
+     Se voce mexeu no place depois disso sem salvar, use o caminho B.
+  B) Instalador: com o place aberto e o jogo PARADO, cole TODO o Instalar-Husband-v2.lua na
+     Command Bar e aperte Enter. Ele faz backup do Husband antigo em ServerStorage > Invokyr_Backup.
+
+LIGAR OS SONS NOVOS (nos dois caminhos)
+  1. Envie Husband_Voz.ogg e Husband_Corpo.ogg (Asset Manager > Import, ou create.roblox.com > Audio).
+  2. Copie o ID de cada um.
+  3. Selecione StarterPlayer > StarterPlayerScripts > HusbandVisual. Em Properties > Attributes:
+       SomVoz   = ID do Husband_Voz.ogg
+       SomCorpo = ID do Husband_Corpo.ogg
+     (pode colar so os numeros). Ou cole nos campos ID_VOZ / ID_CORPO do instalador e rode de novo.
+  Enquanto os IDs estiverem vazios, ele usa os sons antigos de reserva.
+
+COMO ELE SE COMPORTA AGORA
+  Patrulhar   anda agachado e devagar (2,6 studs/s; o jogador anda a 8), escolhe corredores e salas
+              comuns onde nao passou faz tempo, para de vez em quando para olhar e fungar.
+  Escutar     ouviu algo: para, vira a cabeca para o barulho e espera. Se ouvir de novo, vai ver.
+  Investigar  vai ate onde ACHA que foi o barulho (de longe e com parede no meio ele erra o lugar).
+  Procurar    chegou e nao achou: revista esconderijos e corredores por perto por 10 a 15 s.
+              Desistindo, as vezes ri baixinho.
+  Perseguir   te viu: vai atras mais rapido (4,9) e mais em pe; nao encosta, para a ~8 studs.
+  Mirar       com certeza e a ate 34 studs: levanta o rifle (voce ouve o ferrolho), acompanha voce
+              por ~1 s e atira (32 de dano). Sair da linha de visao nesse segundo salva voce.
+  Recarregar  1,7 s depois do tiro; entre um tiro e outro sao 4,5 s.
+
+  Audicao: correr se ouve a 55 studs, andar a 20, agachado a 5, queda a 30, apertar E a 26.
+           Parede no meio corta o alcance pela metade.
+  Visao:   cone de 116 graus a frente. No escuro ve so ate 15 studs (9 agachado). Com a lanterna
+           acesa ve ate 70. Se o feixe da lanterna bater na cara dele, ele percebe muito rapido.
+           Colado nele (5,5 studs) ele percebe mesmo de lado.
+
+AJUSTES
+  Servidor (ServerScriptService > Husband): tabela CFG no topo (velocidades, dano, alcances).
+  Visual (HusbandVisual): AGACHAR, INCLINAR, RECUAR e LEVANTAR_PE, logo acima do bloco da pose.
+
+TESTE NO STUDIO
+  Play, va para um corredor e aperte H. Ele aparece a ~10 studs, DE COSTAS, sem saber de voce.
+  Experimente: ficar parado; andar agachado atras dele; correr; acender a lanterna na cara dele.
+  O Output mostra "[Husband] Te viu. Mirando." e "[Husband] Disparo acertou/errou".
+
+==========================================================
+MODO VIDEO (v2.3) - para gravar o trailer
+==========================================================
+COMO LIGAR (escolha UM caminho)
+  A) Abra places/Jogo-V2-Husband-v2.3.rbxl (ja vem com o modo video LIGADO). Feito a partir do
+     Jogo-V2-Video-Tiro.rbxl (19:45). Os IDs de som que voce colou depois disso NAO estao nele.
+  B) No place aberto, jogo PARADO, cole TODO o Instalar-Husband-v2.3.lua na Command Bar.
+     Mantem os IDs de som que voce ja colou.
+
+O QUE ACONTECE NO PLAY
+  - Tela limpa: somem os botoes [R] Resetar sala, [T] Portas e [H] Husband, e a interface do Roblox
+    (chat, lista de jogadores, mochila). As teclas R, T, Y e H ficam desligadas.
+  - Cena 1: voce aparece num corredor reto comprido. O Husband surge la no fundo, vem agachado
+    na sua direcao, para a uns 9 studs, encara, ri, levanta o rifle (ferrolho) e atira: o tiro passa
+    raspando do seu lado, sem tirar vida. Depois volta e repete.
+  - Depois de 45 s a tela escurece e voce aparece na entrada do Salao da Bailarina, olhando
+    para ela. O desafio funciona normal (mexer com ela parada da dano; se morrer, volta ali).
+  - N: troca de cena na hora (ida e volta).
+
+AJUSTES (ServerScriptService > Husband > Properties > Attributes)
+  ModoVideo            desmarque para o jogo voltar ao normal
+  VideoCena1Segundos   duracao da cena 1 (0 = so troca com N)
+  VideoHusbandPercebe  marque se quiser filmar ele te vendo e mirando (o tiro nao tira vida)
+  VideoEsconderHUD     marque para esconder tambem vida, folego e inventario
+  VideoTiro            desmarque para ele nao atirar na cena 1
+
+SOM DO TIRO: o estouro novo esta no Husband_Corpo.ogg. Sem enviar esse arquivo e colar o ID
+  (secao LIGAR OS SONS NOVOS, no topo), o tiro usa o som antigo de explosao do Roblox.
+
+DICA: grave com a lanterna acesa na cena 1 (ela comeca acesa) para o Husband aparecer bem.
+
+==========================================================
+v2.3 - APARENCIA, RISADA E CACA
+==========================================================
+APARENCIA
+  - Cada parte do corpo foi dividida por material: pano (Fabric), pele (Plaster), couro (Leather),
+    madeira (Wood) e metal (Metal). Antes era tudo SmoothPlastic, com o mesmo brilho de boneco.
+  - Sombra de contato assada nos vertices: debaixo do capacete, gola, axilas, entre as pernas.
+    A pele escurece puxando para o vermelho; calca e botas ficam encardidas embaixo.
+  - Ajuste no topo do bloco ACABAMENTO do HusbandVisual: tabela MATERIAIS, SOMBRA e SUJEIRA.
+  - Se faltar memoria, ele carrega a malha leve e, em ultimo caso, o visual simples antigo.
+  - Previa (cores, sem a luz do Roblox): Previa-aparencia.png
+
+RISADA
+  - Nao corta mais seco: o fim de cada risada desce o volume suave; uma risada nao interrompe outra.
+    (vale tambem para o som antigo de reserva, que antes era cortado aos 2,2 s)
+  - Risada nova Husband_Voz2.ogg: mesmo timbre, com respiracao entre as frases, puxada de ar
+    no fim, ritmo irregular e voz mais soprada. Envie ao Roblox e cole o ID no atributo SomVoz2
+    do HusbandVisual. Com SomVoz2 preenchido, o SomVoz deixa de ser usado.
+
+CACA (servidor, tabela CFG)
+  - Mais rapido, mas ainda lento: ronda 3,5 / investiga 5,0 / persegue 6,6 (voce anda a 8).
+  - Faro: a ronda puxa para a regiao onde tem jogador (com erro de ~16 studs, renovado a cada 18 s).
+    FARO=0 desliga.
+  - Segue em frente nos corredores em vez de ir e voltar; para menos vezes e por menos tempo.
+  - Quando te perde de vista, vai para onde voce estava indo (PREVER), nao para onde estava.
+  - Lanterna pelas costas dele nao te entrega mais (ele precisa estar mais ou menos de frente).
