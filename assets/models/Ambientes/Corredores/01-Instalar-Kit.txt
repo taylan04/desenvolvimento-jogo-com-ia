@@ -1,0 +1,525 @@
+-- Execute na Command Bar, fora do Play, com a importacao inteira selecionada.
+assert(not game:GetService("RunService"):IsRunning(),"Pare o Play antes de instalar.")
+local selection=game:GetService("Selection")
+local selected=selection:Get()
+assert(#selected==1 and selected[1]:IsA("Model"),"Selecione a raiz inteira do Kit-Corredores importado.")
+local imported=selected[1]
+assert(imported:IsDescendantOf(workspace),"A importacao deve estar no Workspace.")
+local function key(s) return s:lower():gsub("[^a-z0-9]","") end
+local indexed={}
+for _,p in ipairs(imported:GetDescendants()) do if p:IsA("MeshPart") then
+ indexed[key(p.Name)]=p;indexed[key(p.Parent.Name):gsub("node$","")]=p
+end end
+local origin=assert(indexed.marcoorigem,"Faltou MarcoOrigem: importe o GLB inteiro sem unir as malhas.")
+local north=assert(indexed.marconorte,"Faltou MarcoNorte.")
+local east=assert(indexed.marcoleste,"Faltou MarcoLeste.")
+assert(math.abs((north.Position-origin.Position).Magnitude-11)<.05 and math.abs((east.Position-origin.Position).Magnitude-11)<.05,"Importe com unidade Stud, escala 1.")
+assert(math.abs(north.Position.Y-origin.Position.Y)<.02 and math.abs(east.Position.Y-origin.Position.Y)<.02,"A importacao precisa estar em pe.")
+local center=origin.Position+Vector3.new(0,2,0)
+local source=CFrame.lookAt(center,center+north.Position-origin.Position)
+assert(source:VectorToObjectSpace(east.Position-origin.Position).X>10.9,"O modelo esta espelhado.")
+local data={["Reto_Lambril"]={["opens"]="NS",["offset"]={0,0,0},["collision"]={{"Piso",0.0,0.0,-0.2,11.0,11.0,0.4,0.0},{"Teto",0.0,0.0,12.2,11.0,11.0,0.40000000000000036,0.0},{"ParedeN",-5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",0.0,5.0,11.4,9.0,1,1.1999999999999993,0.0},{"ParedeS",5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",-5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",0.0,-5.0,11.4,9.0,1,1.1999999999999993,180.0},{"ParedeL",5.0,0.0,6.0,11.0,1,12,-90.0},{"ParedeO",-5.0,0.0,6.0,11.0,1,12,90.0}},["lights"]={{"Vela",3.3,0.0,8.25,255,183,112,0.38,13}},["hiding"]={},["counts"]={["Reto_Lambril__Piso__Nogueira"]=12,["Reto_Lambril__Piso__Ebanizada"]=264,["Reto_Lambril__Teto__Reboco"]=12,["Reto_Lambril__Teto__Nogueira"]=48,["Reto_Lambril__ParedeN__Nogueira"]=36,["Reto_Lambril__ParedeN__Ebanizada"]=12,["Reto_Lambril__ParedeN__Latao"]=12,["Reto_Lambril__ParedeS__Nogueira"]=36,["Reto_Lambril__ParedeS__Ebanizada"]=12,["Reto_Lambril__ParedeS__Latao"]=12,["Reto_Lambril__ParedeL__Reboco"]=12,["Reto_Lambril__ParedeL__Ebanizada"]=12,["Reto_Lambril__ParedeL__Nogueira"]=264,["Reto_Lambril__ParedeL__Talha"]=48,["Reto_Lambril__ParedeO__Reboco"]=12,["Reto_Lambril__ParedeO__Ebanizada"]=12,["Reto_Lambril__ParedeO__Nogueira"]=264,["Reto_Lambril__ParedeO__Talha"]=48,["Reto_Lambril__Arandela__Latao"]=44,["Reto_Lambril__Arandela__Marfim"]=44,["Reto_Lambril__Arandela__Chama"]=32}},["Reto_Passadeira"]={["opens"]="NS",["offset"]={18,0,0},["collision"]={{"Piso",0.0,0.0,-0.2,11.0,11.0,0.4,0.0},{"Teto",0.0,0.0,12.2,11.0,11.0,0.40000000000000036,0.0},{"ParedeN",-5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",0.0,5.0,11.4,9.0,1,1.1999999999999993,0.0},{"ParedeS",5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",-5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",0.0,-5.0,11.4,9.0,1,1.1999999999999993,180.0},{"ParedeL",5.0,0.0,6.0,11.0,1,12,-90.0},{"ParedeO",-5.0,0.0,6.0,11.0,1,12,90.0}},["lights"]={{"Vela",3.3,0.0,8.25,255,183,112,0.38,13}},["hiding"]={},["counts"]={["Reto_Passadeira__Piso__Nogueira"]=12,["Reto_Passadeira__Piso__Ebanizada"]=264,["Reto_Passadeira__Teto__Reboco"]=12,["Reto_Passadeira__Teto__Nogueira"]=48,["Reto_Passadeira__ParedeN__Nogueira"]=36,["Reto_Passadeira__ParedeN__Ebanizada"]=12,["Reto_Passadeira__ParedeN__Latao"]=12,["Reto_Passadeira__ParedeS__Nogueira"]=36,["Reto_Passadeira__ParedeS__Ebanizada"]=12,["Reto_Passadeira__ParedeS__Latao"]=12,["Reto_Passadeira__ParedeL__Reboco"]=12,["Reto_Passadeira__ParedeL__Ebanizada"]=12,["Reto_Passadeira__ParedeL__Nogueira"]=264,["Reto_Passadeira__ParedeL__Talha"]=48,["Reto_Passadeira__ParedeO__Reboco"]=12,["Reto_Passadeira__ParedeO__Ebanizada"]=12,["Reto_Passadeira__ParedeO__Nogueira"]=264,["Reto_Passadeira__ParedeO__Talha"]=48,["Reto_Passadeira__Passadeira__Couro"]=12,["Reto_Passadeira__Passadeira__Marfim"]=24,["Reto_Passadeira__Arandela__Latao"]=44,["Reto_Passadeira__Arandela__Marfim"]=44,["Reto_Passadeira__Arandela__Chama"]=32}},["Reto_RebocoGasto"]={["opens"]="NS",["offset"]={36,0,0},["collision"]={{"Piso",0.0,0.0,-0.2,11.0,11.0,0.4,0.0},{"Teto",0.0,0.0,12.2,11.0,11.0,0.40000000000000036,0.0},{"ParedeN",-5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",0.0,5.0,11.4,9.0,1,1.1999999999999993,0.0},{"ParedeS",5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",-5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",0.0,-5.0,11.4,9.0,1,1.1999999999999993,180.0},{"ParedeL",5.0,0.0,6.0,11.0,1,12,-90.0},{"ParedeO",-5.0,0.0,6.0,11.0,1,12,90.0},{"Desgaste",-3.8,1.2672044827767897,0.10630211711326641,0.2999999999999998,0.31999999999999984,0.1926042342265328,0.0},{"Desgaste",-3.8,1.5951426318636361,0.082473857070488,0.2999999999999998,0.31999999999999984,0.144947714140976,0.0},{"Desgaste",3.8,-2.8847884248331805,0.11658049568654169,0.2999999999999998,0.3200000000000003,0.21316099137308336,0.0},{"Desgaste",-3.8,-2.6194592105916454,0.15124974882757114,0.2999999999999998,0.3200000000000003,0.28249949765514226,0.0},{"Desgaste",3.8,-1.2549422348280759,0.11138371861385155,0.2999999999999998,0.31999999999999984,0.20276743722770307,0.0},{"Desgaste",-3.8,0.3886390176948069,0.12552516728256857,0.2999999999999998,0.32000000000000006,0.23105033456513713,0.0},{"Desgaste",-3.8,-3.6189122756161822,0.10282755704048634,0.2999999999999998,0.3200000000000003,0.18565511408097266,0.0}},["lights"]={},["hiding"]={},["counts"]={["Reto_RebocoGasto__Piso__Nogueira"]=12,["Reto_RebocoGasto__Piso__Ebanizada"]=264,["Reto_RebocoGasto__Teto__Reboco"]=12,["Reto_RebocoGasto__Teto__Nogueira"]=48,["Reto_RebocoGasto__ParedeN__Nogueira"]=36,["Reto_RebocoGasto__ParedeN__Ebanizada"]=12,["Reto_RebocoGasto__ParedeN__Latao"]=12,["Reto_RebocoGasto__ParedeS__Nogueira"]=36,["Reto_RebocoGasto__ParedeS__Ebanizada"]=12,["Reto_RebocoGasto__ParedeS__Latao"]=12,["Reto_RebocoGasto__ParedeL__Reboco"]=12,["Reto_RebocoGasto__ParedeL__Ebanizada"]=12,["Reto_RebocoGasto__ParedeL__Nogueira"]=264,["Reto_RebocoGasto__ParedeL__Talha"]=48,["Reto_RebocoGasto__ParedeO__Reboco"]=12,["Reto_RebocoGasto__ParedeO__Ebanizada"]=12,["Reto_RebocoGasto__ParedeO__Nogueira"]=264,["Reto_RebocoGasto__ParedeO__Talha"]=48,["Reto_RebocoGasto__Desgaste__Calcario"]=224,["Reto_RebocoGasto__Desgaste__Musgo"]=108}},["Reto_Console"]={["opens"]="NS",["offset"]={54,0,0},["collision"]={{"Piso",0.0,0.0,-0.2,11.0,11.0,0.4,0.0},{"Teto",0.0,0.0,12.2,11.0,11.0,0.40000000000000036,0.0},{"ParedeN",-5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",0.0,5.0,11.4,9.0,1,1.1999999999999993,0.0},{"ParedeS",5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",-5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",0.0,-5.0,11.4,9.0,1,1.1999999999999993,180.0},{"ParedeL",5.0,0.0,6.0,11.0,1,12,-90.0},{"ParedeO",-5.0,0.0,6.0,11.0,1,12,90.0},{"Console",3.65,1.65,1.35,0.2400000000000002,1.2,2.7,-90.0},{"Console",3.65,-1.65,1.35,0.2400000000000002,1.2,2.7,-90.0},{"Console",3.55,0.0,2.825,4,1.5,0.25,-90.0},{"Console",3.575,0.0,2.45,3.7,1.35,0.5,-90.0}},["lights"]={{"Vela",3.3,0.0,8.25,255,183,112,0.38,13}},["hiding"]={{"Console",3.5,0,2.96}},["counts"]={["Reto_Console__Piso__Nogueira"]=12,["Reto_Console__Piso__Ebanizada"]=264,["Reto_Console__Teto__Reboco"]=12,["Reto_Console__Teto__Nogueira"]=48,["Reto_Console__ParedeN__Nogueira"]=36,["Reto_Console__ParedeN__Ebanizada"]=12,["Reto_Console__ParedeN__Latao"]=12,["Reto_Console__ParedeS__Nogueira"]=36,["Reto_Console__ParedeS__Ebanizada"]=12,["Reto_Console__ParedeS__Latao"]=12,["Reto_Console__ParedeL__Reboco"]=12,["Reto_Console__ParedeL__Ebanizada"]=12,["Reto_Console__ParedeL__Nogueira"]=264,["Reto_Console__ParedeL__Talha"]=48,["Reto_Console__ParedeO__Reboco"]=12,["Reto_Console__ParedeO__Ebanizada"]=12,["Reto_Console__ParedeO__Nogueira"]=264,["Reto_Console__ParedeO__Talha"]=48,["Reto_Console__Console__Nogueira"]=36,["Reto_Console__Console__Talha"]=12,["Reto_Console__Arandela__Latao"]=44,["Reto_Console__Arandela__Marfim"]=44,["Reto_Console__Arandela__Chama"]=32}},["Curva_Arandela"]={["opens"]="NL",["offset"]={0,18,0},["collision"]={{"Piso",0.0,0.0,-0.2,11.0,11.0,0.4,0.0},{"Teto",0.0,0.0,12.2,11.0,11.0,0.40000000000000036,0.0},{"ParedeN",-5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",0.0,5.0,11.4,9.0,1,1.1999999999999993,0.0},{"ParedeS",0.0,-5.0,6.0,11.0,1,12,180.0},{"ParedeL",5.0,5.0,6.0,1.0,1,12,-90.0},{"ParedeL",5.0,-5.0,6.0,1.0,1,12,-90.0},{"ParedeL",5.0,0.0,11.4,9.0,1,1.1999999999999993,-90.0},{"ParedeO",-5.0,0.0,6.0,11.0,1,12,90.0}},["lights"]={{"Vela",0.0,-3.3,8.25,255,183,112,0.38,13}},["hiding"]={},["counts"]={["Curva_Arandela__Piso__Nogueira"]=12,["Curva_Arandela__Piso__Ebanizada"]=264,["Curva_Arandela__Teto__Reboco"]=12,["Curva_Arandela__Teto__Nogueira"]=48,["Curva_Arandela__ParedeN__Nogueira"]=36,["Curva_Arandela__ParedeN__Ebanizada"]=12,["Curva_Arandela__ParedeN__Latao"]=12,["Curva_Arandela__ParedeS__Reboco"]=12,["Curva_Arandela__ParedeS__Ebanizada"]=12,["Curva_Arandela__ParedeS__Nogueira"]=264,["Curva_Arandela__ParedeS__Talha"]=48,["Curva_Arandela__ParedeL__Nogueira"]=36,["Curva_Arandela__ParedeL__Ebanizada"]=12,["Curva_Arandela__ParedeL__Latao"]=12,["Curva_Arandela__ParedeO__Reboco"]=12,["Curva_Arandela__ParedeO__Ebanizada"]=12,["Curva_Arandela__ParedeO__Nogueira"]=264,["Curva_Arandela__ParedeO__Talha"]=48,["Curva_Arandela__Arandela__Latao"]=44,["Curva_Arandela__Arandela__Marfim"]=44,["Curva_Arandela__Arandela__Chama"]=32}},["Curva_Raizes"]={["opens"]="NL",["offset"]={18,18,0},["collision"]={{"Piso",0.0,0.0,-0.2,11.0,11.0,0.4,0.0},{"Teto",0.0,0.0,12.2,11.0,11.0,0.40000000000000036,0.0},{"ParedeN",-5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",0.0,5.0,11.4,9.0,1,1.1999999999999993,0.0},{"ParedeS",0.0,-5.0,6.0,11.0,1,12,180.0},{"ParedeL",5.0,5.0,6.0,1.0,1,12,-90.0},{"ParedeL",5.0,-5.0,6.0,1.0,1,12,-90.0},{"ParedeL",5.0,0.0,11.4,9.0,1,1.1999999999999993,-90.0},{"ParedeO",-5.0,0.0,6.0,11.0,1,12,90.0},{"Desgaste",3.8,-2.5690191857534543,0.1391934561545109,0.2999999999999998,0.3200000000000003,0.2583869123090218,0.0},{"Desgaste",3.8,3.7193274501308284,0.13632551914475516,0.2999999999999998,0.3200000000000003,0.2526510382895103,0.0},{"Desgaste",-3.8,3.845374416502776,0.10759837789736205,0.2999999999999998,0.3200000000000003,0.1951967557947241,0.0},{"Desgaste",-3.8,-2.1221014712016286,0.08498741757728327,0.2999999999999998,0.32000000000000006,0.14997483515456653,0.0},{"Desgaste",3.8,3.9424712017547723,0.13871275826714846,0.2999999999999998,0.3200000000000003,0.2574255165342969,0.0},{"Desgaste",3.8,2.7259910936879903,0.11056200135601822,0.2999999999999998,0.3200000000000003,0.20112400271203643,0.0},{"Desgaste",-3.8,1.6577694214181955,0.15452667336758036,0.2999999999999998,0.31999999999999984,0.2890533467351607,0.0}},["lights"]={},["hiding"]={},["counts"]={["Curva_Raizes__Piso__Nogueira"]=12,["Curva_Raizes__Piso__Ebanizada"]=264,["Curva_Raizes__Teto__Reboco"]=12,["Curva_Raizes__Teto__Nogueira"]=48,["Curva_Raizes__ParedeN__Nogueira"]=36,["Curva_Raizes__ParedeN__Ebanizada"]=12,["Curva_Raizes__ParedeN__Latao"]=12,["Curva_Raizes__ParedeS__Reboco"]=12,["Curva_Raizes__ParedeS__Ebanizada"]=12,["Curva_Raizes__ParedeS__Nogueira"]=264,["Curva_Raizes__ParedeS__Talha"]=48,["Curva_Raizes__ParedeL__Nogueira"]=36,["Curva_Raizes__ParedeL__Ebanizada"]=12,["Curva_Raizes__ParedeL__Latao"]=12,["Curva_Raizes__ParedeO__Reboco"]=12,["Curva_Raizes__ParedeO__Ebanizada"]=12,["Curva_Raizes__ParedeO__Nogueira"]=264,["Curva_Raizes__ParedeO__Talha"]=48,["Curva_Raizes__Desgaste__Calcario"]=224,["Curva_Raizes__Desgaste__Musgo"]=108}},["T_Lambril"]={["opens"]="NLS",["offset"]={36,18,0},["collision"]={{"Piso",0.0,0.0,-0.2,11.0,11.0,0.4,0.0},{"Teto",0.0,0.0,12.2,11.0,11.0,0.40000000000000036,0.0},{"ParedeN",-5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",0.0,5.0,11.4,9.0,1,1.1999999999999993,0.0},{"ParedeS",5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",-5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",0.0,-5.0,11.4,9.0,1,1.1999999999999993,180.0},{"ParedeL",5.0,5.0,6.0,1.0,1,12,-90.0},{"ParedeL",5.0,-5.0,6.0,1.0,1,12,-90.0},{"ParedeL",5.0,0.0,11.4,9.0,1,1.1999999999999993,-90.0},{"ParedeO",-5.0,0.0,6.0,11.0,1,12,90.0}},["lights"]={{"Vela",-3.3,0.0,8.25,255,183,112,0.38,13}},["hiding"]={},["counts"]={["T_Lambril__Piso__Nogueira"]=12,["T_Lambril__Piso__Ebanizada"]=264,["T_Lambril__Teto__Reboco"]=12,["T_Lambril__Teto__Nogueira"]=48,["T_Lambril__ParedeN__Nogueira"]=36,["T_Lambril__ParedeN__Ebanizada"]=12,["T_Lambril__ParedeN__Latao"]=12,["T_Lambril__ParedeS__Nogueira"]=36,["T_Lambril__ParedeS__Ebanizada"]=12,["T_Lambril__ParedeS__Latao"]=12,["T_Lambril__ParedeL__Nogueira"]=36,["T_Lambril__ParedeL__Ebanizada"]=12,["T_Lambril__ParedeL__Latao"]=12,["T_Lambril__ParedeO__Reboco"]=12,["T_Lambril__ParedeO__Ebanizada"]=12,["T_Lambril__ParedeO__Nogueira"]=264,["T_Lambril__ParedeO__Talha"]=48,["T_Lambril__Arandela__Latao"]=44,["T_Lambril__Arandela__Marfim"]=44,["T_Lambril__Arandela__Chama"]=32}},["T_Passadeira"]={["opens"]="NLS",["offset"]={54,18,0},["collision"]={{"Piso",0.0,0.0,-0.2,11.0,11.0,0.4,0.0},{"Teto",0.0,0.0,12.2,11.0,11.0,0.40000000000000036,0.0},{"ParedeN",-5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",0.0,5.0,11.4,9.0,1,1.1999999999999993,0.0},{"ParedeS",5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",-5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",0.0,-5.0,11.4,9.0,1,1.1999999999999993,180.0},{"ParedeL",5.0,5.0,6.0,1.0,1,12,-90.0},{"ParedeL",5.0,-5.0,6.0,1.0,1,12,-90.0},{"ParedeL",5.0,0.0,11.4,9.0,1,1.1999999999999993,-90.0},{"ParedeO",-5.0,0.0,6.0,11.0,1,12,90.0}},["lights"]={{"Vela",-3.3,0.0,8.25,255,183,112,0.38,13}},["hiding"]={},["counts"]={["T_Passadeira__Piso__Nogueira"]=12,["T_Passadeira__Piso__Ebanizada"]=264,["T_Passadeira__Teto__Reboco"]=12,["T_Passadeira__Teto__Nogueira"]=48,["T_Passadeira__ParedeN__Nogueira"]=36,["T_Passadeira__ParedeN__Ebanizada"]=12,["T_Passadeira__ParedeN__Latao"]=12,["T_Passadeira__ParedeS__Nogueira"]=36,["T_Passadeira__ParedeS__Ebanizada"]=12,["T_Passadeira__ParedeS__Latao"]=12,["T_Passadeira__ParedeL__Nogueira"]=36,["T_Passadeira__ParedeL__Ebanizada"]=12,["T_Passadeira__ParedeL__Latao"]=12,["T_Passadeira__ParedeO__Reboco"]=12,["T_Passadeira__ParedeO__Ebanizada"]=12,["T_Passadeira__ParedeO__Nogueira"]=264,["T_Passadeira__ParedeO__Talha"]=48,["T_Passadeira__Passadeira__Couro"]=12,["T_Passadeira__Passadeira__Marfim"]=24,["T_Passadeira__Arandela__Latao"]=44,["T_Passadeira__Arandela__Marfim"]=44,["T_Passadeira__Arandela__Chama"]=32}},["Cruz"]={["opens"]="NSLO",["offset"]={0,36,0},["collision"]={{"Piso",0.0,0.0,-0.2,11.0,11.0,0.4,0.0},{"Teto",0.0,0.0,12.2,11.0,11.0,0.40000000000000036,0.0},{"ParedeN",-5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",0.0,5.0,11.4,9.0,1,1.1999999999999993,0.0},{"ParedeS",5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",-5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",0.0,-5.0,11.4,9.0,1,1.1999999999999993,180.0},{"ParedeL",5.0,5.0,6.0,1.0,1,12,-90.0},{"ParedeL",5.0,-5.0,6.0,1.0,1,12,-90.0},{"ParedeL",5.0,0.0,11.4,9.0,1,1.1999999999999993,-90.0},{"ParedeO",-5.0,-5.0,6.0,1.0,1,12,90.0},{"ParedeO",-5.0,5.0,6.0,1.0,1,12,90.0},{"ParedeO",-5.0,0.0,11.4,9.0,1,1.1999999999999993,90.0}},["lights"]={},["hiding"]={},["counts"]={["Cruz__Piso__Nogueira"]=12,["Cruz__Piso__Ebanizada"]=264,["Cruz__Teto__Reboco"]=12,["Cruz__Teto__Nogueira"]=48,["Cruz__ParedeN__Nogueira"]=36,["Cruz__ParedeN__Ebanizada"]=12,["Cruz__ParedeN__Latao"]=12,["Cruz__ParedeS__Nogueira"]=36,["Cruz__ParedeS__Ebanizada"]=12,["Cruz__ParedeS__Latao"]=12,["Cruz__ParedeL__Nogueira"]=36,["Cruz__ParedeL__Ebanizada"]=12,["Cruz__ParedeL__Latao"]=12,["Cruz__ParedeO__Nogueira"]=36,["Cruz__ParedeO__Ebanizada"]=12,["Cruz__ParedeO__Latao"]=12}},["Beco_Console"]={["opens"]="S",["offset"]={18,36,0},["collision"]={{"Piso",0.0,0.0,-0.2,11.0,11.0,0.4,0.0},{"Teto",0.0,0.0,12.2,11.0,11.0,0.40000000000000036,0.0},{"ParedeN",0.0,5.0,6.0,11.0,1,12,0.0},{"ParedeS",5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",-5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",0.0,-5.0,11.4,9.0,1,1.1999999999999993,180.0},{"ParedeL",5.0,0.0,6.0,11.0,1,12,-90.0},{"ParedeO",-5.0,0.0,6.0,11.0,1,12,90.0},{"Console",-1.65,3.65,1.35,0.2400000000000002,1.2,2.7,0.0},{"Console",1.65,3.65,1.35,0.2400000000000002,1.2,2.7,0.0},{"Console",0.0,3.55,2.825,4,1.5,0.25,0.0},{"Console",0.0,3.575,2.45,3.7,1.35,0.5,0.0}},["lights"]={{"Vela",0.0,3.3,8.25,255,183,112,0.38,13}},["hiding"]={{"Console",0,3.5,2.96}},["counts"]={["Beco_Console__Piso__Nogueira"]=12,["Beco_Console__Piso__Ebanizada"]=264,["Beco_Console__Teto__Reboco"]=12,["Beco_Console__Teto__Nogueira"]=48,["Beco_Console__ParedeN__Reboco"]=12,["Beco_Console__ParedeN__Ebanizada"]=12,["Beco_Console__ParedeN__Nogueira"]=264,["Beco_Console__ParedeN__Talha"]=48,["Beco_Console__ParedeS__Nogueira"]=36,["Beco_Console__ParedeS__Ebanizada"]=12,["Beco_Console__ParedeS__Latao"]=12,["Beco_Console__ParedeL__Reboco"]=12,["Beco_Console__ParedeL__Ebanizada"]=12,["Beco_Console__ParedeL__Nogueira"]=264,["Beco_Console__ParedeL__Talha"]=48,["Beco_Console__ParedeO__Reboco"]=12,["Beco_Console__ParedeO__Ebanizada"]=12,["Beco_Console__ParedeO__Nogueira"]=264,["Beco_Console__ParedeO__Talha"]=48,["Beco_Console__Console__Nogueira"]=36,["Beco_Console__Console__Talha"]=12,["Beco_Console__Arandela__Latao"]=44,["Beco_Console__Arandela__Marfim"]=44,["Beco_Console__Arandela__Chama"]=32}},["Beco_Urna"]={["opens"]="S",["offset"]={36,36,0},["collision"]={{"Piso",0.0,0.0,-0.2,11.0,11.0,0.4,0.0},{"Teto",0.0,0.0,12.2,11.0,11.0,0.40000000000000036,0.0},{"ParedeN",0.0,5.0,6.0,11.0,1,12,0.0},{"ParedeS",5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",-5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",0.0,-5.0,11.4,9.0,1,1.1999999999999993,180.0},{"ParedeL",5.0,0.0,6.0,11.0,1,12,-90.0},{"ParedeO",-5.0,0.0,6.0,11.0,1,12,90.0},{"Console",-1.65,3.65,1.35,0.2400000000000002,1.2,2.7,0.0},{"Console",1.65,3.65,1.35,0.2400000000000002,1.2,2.7,0.0},{"Console",0.0,3.55,2.825,4,1.5,0.25,0.0},{"Console",0.0,3.575,2.45,3.7,1.35,0.5,0.0}},["lights"]={{"Vela",0.0,3.3,8.25,255,183,112,0.38,13}},["hiding"]={{"AoLadoDaUrna",-0.9,3.5,2.96}},["counts"]={["Beco_Urna__Piso__Nogueira"]=12,["Beco_Urna__Piso__Ebanizada"]=264,["Beco_Urna__Teto__Reboco"]=12,["Beco_Urna__Teto__Nogueira"]=48,["Beco_Urna__ParedeN__Reboco"]=12,["Beco_Urna__ParedeN__Ebanizada"]=12,["Beco_Urna__ParedeN__Nogueira"]=264,["Beco_Urna__ParedeN__Talha"]=48,["Beco_Urna__ParedeS__Nogueira"]=36,["Beco_Urna__ParedeS__Ebanizada"]=12,["Beco_Urna__ParedeS__Latao"]=12,["Beco_Urna__ParedeL__Reboco"]=12,["Beco_Urna__ParedeL__Ebanizada"]=12,["Beco_Urna__ParedeL__Nogueira"]=264,["Beco_Urna__ParedeL__Talha"]=48,["Beco_Urna__ParedeO__Reboco"]=12,["Beco_Urna__ParedeO__Ebanizada"]=12,["Beco_Urna__ParedeO__Nogueira"]=264,["Beco_Urna__ParedeO__Talha"]=48,["Beco_Urna__Console__Nogueira"]=36,["Beco_Urna__Console__Talha"]=12,["Beco_Urna__Console__Ceramica"]=140,["Beco_Urna__Arandela__Latao"]=44,["Beco_Urna__Arandela__Marfim"]=44,["Beco_Urna__Arandela__Chama"]=32}},["Beco_Raizes"]={["opens"]="S",["offset"]={54,36,0},["collision"]={{"Piso",0.0,0.0,-0.2,11.0,11.0,0.4,0.0},{"Teto",0.0,0.0,12.2,11.0,11.0,0.40000000000000036,0.0},{"ParedeN",0.0,5.0,6.0,11.0,1,12,0.0},{"ParedeS",5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",-5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",0.0,-5.0,11.4,9.0,1,1.1999999999999993,180.0},{"ParedeL",5.0,0.0,6.0,11.0,1,12,-90.0},{"ParedeO",-5.0,0.0,6.0,11.0,1,12,90.0},{"Desgaste",-3.8,2.9865842916596144,0.13185220502533734,0.2999999999999998,0.3200000000000003,0.24370441005067467,0.0},{"Desgaste",3.8,-3.5407429925387097,0.12701033583898383,0.2999999999999998,0.3200000000000003,0.23402067167796764,0.0},{"Desgaste",3.8,0.2780982562140366,0.12893682262632225,0.2999999999999998,0.32000000000000006,0.2378736452526445,0.0},{"Desgaste",3.8,2.1861905507220243,0.13744723810889042,0.2999999999999998,0.3200000000000003,0.25489447621778083,0.0},{"Desgaste",3.8,-2.7352903760665264,0.14590771203484093,0.2999999999999998,0.3200000000000003,0.27181542406968184,0.0},{"Desgaste",-3.8,3.5571005586095454,0.09049439306236413,0.2999999999999998,0.3200000000000003,0.16098878612472825,0.0},{"Desgaste",3.8,-3.6505319548065103,0.135529759283343,0.2999999999999998,0.3200000000000003,0.25105951856668596,0.0}},["lights"]={},["hiding"]={{"EntreRaizes",0,2.7,0.025}},["counts"]={["Beco_Raizes__Piso__Nogueira"]=12,["Beco_Raizes__Piso__Ebanizada"]=264,["Beco_Raizes__Teto__Reboco"]=12,["Beco_Raizes__Teto__Nogueira"]=48,["Beco_Raizes__ParedeN__Reboco"]=12,["Beco_Raizes__ParedeN__Ebanizada"]=12,["Beco_Raizes__ParedeN__Nogueira"]=264,["Beco_Raizes__ParedeN__Talha"]=48,["Beco_Raizes__ParedeS__Nogueira"]=36,["Beco_Raizes__ParedeS__Ebanizada"]=12,["Beco_Raizes__ParedeS__Latao"]=12,["Beco_Raizes__ParedeL__Reboco"]=12,["Beco_Raizes__ParedeL__Ebanizada"]=12,["Beco_Raizes__ParedeL__Nogueira"]=264,["Beco_Raizes__ParedeL__Talha"]=48,["Beco_Raizes__ParedeO__Reboco"]=12,["Beco_Raizes__ParedeO__Ebanizada"]=12,["Beco_Raizes__ParedeO__Nogueira"]=264,["Beco_Raizes__ParedeO__Talha"]=48,["Beco_Raizes__Desgaste__Calcario"]=224,["Beco_Raizes__Desgaste__Musgo"]=108}},["SaidaTorre"]={["opens"]="NS",["offset"]={0,54,0},["collision"]={{"Piso",0.0,0.0,-0.2,11.0,11.0,0.4,0.0},{"Teto",0.0,0.0,12.2,11.0,11.0,0.40000000000000036,0.0},{"ParedeN",-5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",5.0,5.0,6.0,1.0,1,12,0.0},{"ParedeN",0.0,5.0,11.4,9.0,1,1.1999999999999993,0.0},{"ParedeS",5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",-5.0,-5.0,6.0,1.0,1,12,180.0},{"ParedeS",0.0,-5.0,11.4,9.0,1,1.1999999999999993,180.0},{"ParedeL",5.0,0.0,6.0,11.0,1,12,-90.0},{"ParedeO",-5.0,0.0,6.0,11.0,1,12,90.0}},["lights"]={{"Vela",3.3,0.0,8.25,255,183,112,0.38,13}},["hiding"]={},["counts"]={["SaidaTorre__Piso__Nogueira"]=12,["SaidaTorre__Piso__Ebanizada"]=264,["SaidaTorre__Teto__Reboco"]=12,["SaidaTorre__Teto__Nogueira"]=48,["SaidaTorre__ParedeN__Nogueira"]=36,["SaidaTorre__ParedeN__Ebanizada"]=12,["SaidaTorre__ParedeN__Latao"]=12,["SaidaTorre__ParedeS__Nogueira"]=36,["SaidaTorre__ParedeS__Ebanizada"]=12,["SaidaTorre__ParedeS__Latao"]=12,["SaidaTorre__ParedeL__Reboco"]=12,["SaidaTorre__ParedeL__Ebanizada"]=12,["SaidaTorre__ParedeL__Nogueira"]=264,["SaidaTorre__ParedeL__Talha"]=48,["SaidaTorre__ParedeO__Reboco"]=12,["SaidaTorre__ParedeO__Ebanizada"]=12,["SaidaTorre__ParedeO__Nogueira"]=264,["SaidaTorre__ParedeO__Talha"]=48,["SaidaTorre__Arandela__Latao"]=44,["SaidaTorre__Arandela__Marfim"]=44,["SaidaTorre__Arandela__Chama"]=32}},["AdaptadorAtrioL"]={["opens"]="",["offset"]={18,62,0},["collision"]={{"Piso",-1.0499999999999998,0.0,-0.2,13.1,22,0.4,0.0},{"Teto",-1.0499999999999998,0.0,12.2,13.1,22,0.40000000000000036,0.0},{"Parede-7.6",-7.35,-5.95735,6.0,10.0853,0.5,12,90.0},{"Parede-7.6",-7.35,8.54265,6.0,4.9147,0.5,12,90.0},{"Parede-7.6",-7.35,2.5853,10.75,7.0,0.5,2.5,90.0},{"Parede5.5",5.25,-4.5,6.0,13.0,0.5,12,90.0},{"Parede5.5",5.25,10.0,6.0,2.0,0.5,12,90.0},{"Parede5.5",5.25,5.5,10.75,7.0,0.5,2.5,90.0},{"Topo-10.75",-1.0499999999999998,-10.75,6.0,13.1,0.5,12,0.0},{"Topo10.75",-1.0499999999999998,10.75,6.0,13.1,0.5,12,0.0}},["lights"]={},["hiding"]={},["counts"]={["AdaptadorAtrioL__Piso__Nogueira"]=12,["AdaptadorAtrioL__Teto__Reboco"]=12,["AdaptadorAtrioL__Parede-7.6__Reboco"]=24,["AdaptadorAtrioL__Parede-7.6__Talha"]=24,["AdaptadorAtrioL__Parede-7.6__Nogueira"]=12,["AdaptadorAtrioL__Parede5.5__Reboco"]=24,["AdaptadorAtrioL__Parede5.5__Talha"]=24,["AdaptadorAtrioL__Parede5.5__Nogueira"]=12,["AdaptadorAtrioL__Topo-10.75__Reboco"]=12,["AdaptadorAtrioL__Topo10.75__Reboco"]=12}},["AdaptadorAtrioO"]={["opens"]="",["offset"]={36,62,0},["collision"]={{"Piso",1.0499999999999998,0.0,-0.2,13.1,22,0.4,0.0},{"Teto",1.0499999999999998,0.0,12.2,13.1,22,0.40000000000000036,0.0},{"Parede7.6",7.35,-5.95735,6.0,10.0853,0.5,12,90.0},{"Parede7.6",7.35,8.54265,6.0,4.9147,0.5,12,90.0},{"Parede7.6",7.35,2.5853,10.75,7.0,0.5,2.5,90.0},{"Parede-5.5",-5.25,-4.5,6.0,13.0,0.5,12,90.0},{"Parede-5.5",-5.25,10.0,6.0,2.0,0.5,12,90.0},{"Parede-5.5",-5.25,5.5,10.75,7.0,0.5,2.5,90.0},{"Topo-10.75",1.0499999999999998,-10.75,6.0,13.1,0.5,12,0.0},{"Topo10.75",1.0499999999999998,10.75,6.0,13.1,0.5,12,0.0}},["lights"]={},["hiding"]={},["counts"]={["AdaptadorAtrioO__Piso__Nogueira"]=12,["AdaptadorAtrioO__Teto__Reboco"]=12,["AdaptadorAtrioO__Parede7.6__Reboco"]=24,["AdaptadorAtrioO__Parede7.6__Talha"]=24,["AdaptadorAtrioO__Parede7.6__Nogueira"]=12,["AdaptadorAtrioO__Parede-5.5__Reboco"]=24,["AdaptadorAtrioO__Parede-5.5__Talha"]=24,["AdaptadorAtrioO__Parede-5.5__Nogueira"]=12,["AdaptadorAtrioO__Topo-10.75__Reboco"]=12,["AdaptadorAtrioO__Topo10.75__Reboco"]=12}}}
+for _,s in pairs(data) do for name in pairs(s.counts) do assert(indexed[key(name)],"Malha ausente: "..name) end end
+local storage=game:GetService("ServerStorage")
+local sss=game:GetService("ServerScriptService")
+local existing=storage:FindFirstChild("Invokyr_Corredores")
+assert(not existing or existing:GetAttribute("KitCorredores")==1,"Ja existe outra biblioteca com este nome.")
+local bundle=sss:FindFirstChild("Invokyr_Gerador")
+assert(not bundle or bundle:GetAttribute("KitCorredores")==1,"Ja existe outro gerador com este nome.")
+local function make(parent,name,class)
+ local p=Instance.new(class or "Folder");p.Name=name;p.Parent=parent;return p
+end
+local function part(parent,name,cf,size,solid)
+ local p=make(parent,name,"Part");p.Size=size;p.CFrame=cf;p.Anchored=true;p.Transparency=1
+ p.CanCollide=solid;p.CanTouch=false;p.CanQuery=solid;p.CastShadow=false;return p
+end
+local function at(x,y,z)return CFrame.new(x,z,-y)end
+local kit=Instance.new("Folder");kit.Name="Invokyr_Corredores";kit:SetAttribute("KitCorredores",1)
+for name,s in pairs(data) do
+ local room=make(kit,name,"Model");room:SetAttribute("PecaInvokyr",true);room:SetAttribute("Aberturas",s.opens)
+ room:SetAttribute("CelulasX",1);room:SetAttribute("CelulasZ",name:match("^Adaptador") and 2 or 1)
+ room:SetAttribute("Altura",12);room:SetAttribute("Escuridao",.88);room:SetAttribute("Exposicao",-.5)
+ local root=part(room,"Origem",CFrame.identity,Vector3.one*.1,false);room.PrimaryPart=root
+ local visual=make(room,"Visual");local shift=at(table.unpack(s.offset))
+ for meshName in pairs(s.counts) do
+  local src=indexed[key(meshName)];local p=src:Clone();p.Name=meshName
+  p.CFrame=shift:Inverse()*source:ToObjectSpace(src.CFrame)
+  p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=true;p.DoubleSided=true
+  if meshName:match("__Chama$") then p.Material=Enum.Material.Neon end
+  p.Parent=visual
+ end
+ local collisions=make(room,"Colisao")
+ for i,v in ipairs(s.collision) do
+  part(collisions,"COL_"..i,at(v[2],v[3],v[4])*CFrame.Angles(0,math.rad(v[8]),0),Vector3.new(v[5],v[7],v[6]),true)
+ end
+ local points=make(room,"Esconderijos")
+ for _,v in ipairs(s.hiding) do
+  local p=part(points,"Totem_"..v[1],at(v[2],v[3],v[4]),Vector3.new(2.2,.1,2.1),false)
+  game:GetService("CollectionService"):AddTag(p,"Invokyr_Esconderijo")
+ end
+ local lights=make(room,"Luzes")
+ for _,v in ipairs(s.lights) do
+  local a=part(lights,v[1],at(v[2],v[3],v[4]),Vector3.one*.1,false)
+  local l=make(a,"Luz","PointLight");l.Color=Color3.fromRGB(v[5],v[6],v[7]);l.Brightness=v[8];l.Range=v[9];l.Shadows=true
+ end
+ local anchors=make(room,"Encaixes")
+ local p=part(anchors,"AncoraEncaixes",CFrame.identity,Vector3.one*.1,false)
+ local dirs={N=Vector3.new(0,0,-1),L=Vector3.new(1,0,0),S=Vector3.new(0,0,1),O=Vector3.new(-1,0,0)}
+ for side in s.opens:gmatch('.') do local a=make(p,"Encaixe_"..side,"Attachment");a.CFrame=CFrame.lookAt(dirs[side]*5.5,dirs[side]*6.5) end
+end
+local fresh=Instance.new("Folder");fresh.Name="Invokyr_Gerador";fresh:SetAttribute("KitCorredores",1)
+local config=make(fresh,"Config");config:SetAttribute("SalasComuns",8);config:SetAttribute("Desafios",3);config:SetAttribute("RaioCelulas",24)
+make(fresh,"Planner","ModuleScript").Source=[======[
+-- Pure planning module: coordinates in 11-stud cells, no Instances created here.
+local P={}
+local D={{0,-1,"N"},{1,0,"L"},{0,1,"S"},{-1,0,"O"}}
+local function key(x,z) return x..","..z end
+local function rot(x,z,r) for _=1,r do x,z=-z,x end return x,z end
+local function round(x) return math.floor(x+.5) end
+local function rng(seed)
+ local state=math.floor(seed)%2147483647
+ if state<=0 then state=1 end
+ return function(a,b)
+  state=(state*16807)%2147483647
+  if a then return a+math.floor(state/2147483647*(b-a+1)) end
+  return state/2147483647
+ end
+end
+local function shuffle(t,R)
+ local a={} for _,v in ipairs(t) do a[#a+1]=v end
+ for i=#a,2,-1 do local j=R(1,i);a[i],a[j]=a[j],a[i] end
+ return a
+end
+local function count(t) local n=0 for _ in pairs(t) do n=n+1 end return n end
+function P.generate(catalog,seed,cfg)
+ cfg=cfg or {};local radius=cfg.Radius or 24
+ local R=rng(seed);local occupied,private,rooms,graph={},{},{},{}
+ local function reserve(x,z,id) occupied[key(x,z)]=id end
+ for x=-1,1 do for z=-6,1 do reserve(x,z,"Hub") end end
+ for _,x in ipairs({-2,2}) do for z=-4,-3 do reserve(x,z,"Hub") end end
+ local hub={{x=2,z=0,dx=-1,dz=0},{x=-2,z=0,dx=1,dz=0},{x=0,z=2,dx=0,dz=-1},
+  {x=3,z=-4,dx=-1,dz=0},{x=-3,z=-4,dx=1,dz=0}}
+ local protected={} for _,p in ipairs(hub) do protected[key(p.x,p.z)]=true end
+ local function free(x,z) return math.abs(x)<=radius and math.abs(z)<=radius and not occupied[key(x,z)] and not private[key(x,z)] end
+ local function candidate(spec,x0,z0,r)
+  local w,h=spec.w,spec.h;if r%2==1 then w,h=h,w end
+  local cx,cz=x0+(w-1)/2,z0+(h-1)/2
+  local room={name=spec.name,spec=spec,w=w,h=h,x0=x0,z0=z0,cx=cx,cz=cz,r=r,ports={}}
+  for _,s in ipairs(spec.ports) do
+   local sx,sz=rot(s.x/11,s.z/11,r);local dx,dz=rot(s.dx,s.dz,r)
+   local x,z=cx+sx+dx*.5,cz+sz+dz*.5
+   if math.abs(x-round(x))<.03 and math.abs(z-round(z))<.03 then
+    room.ports[#room.ports+1]={x=round(x),z=round(z),dx=dx,dz=dz,side=s.side}
+   end
+  end
+  return room
+ end
+ local function fits(s,extra)
+  for x=s.x0-1,s.x0+s.w do for z=s.z0-1,s.z0+s.h do
+   if math.abs(x)>radius or math.abs(z)>radius or occupied[key(x,z)] or private[key(x,z)] or protected[key(x,z)] then return false end
+   if extra and x>=extra.x0 and x<extra.x0+extra.w and z>=extra.z0 and z<extra.z0+extra.h then return false end
+  end end
+  return #s.ports>0
+ end
+ local function commit(s)
+  s.id=#rooms+1;rooms[#rooms+1]=s
+  for x=s.x0,s.x0+s.w-1 do for z=s.z0,s.z0+s.h-1 do reserve(x,z,s.id) end end
+ end
+ local commons,challenges={},{}
+ for _,s in ipairs(catalog) do
+  if s.kind=="Desafio" then challenges[#challenges+1]=s else commons[#commons+1]=s end
+ end
+ commons=shuffle(commons,R);challenges=shuffle(challenges,R)
+ local nc=math.min(cfg.CommonCount or 8,#commons)
+ local nd=math.min(cfg.ChallengeCount or 3,#challenges)
+ if nc<3 then return nil,"Instale pelo menos tres salas comuns na biblioteca." end
+ local used={};local rewardCount=0
+ for di=1,nd do
+  local spec=challenges[di];local placed=false
+  for _=1,1200 do
+   local r=R(0,3);local w,h=spec.w,spec.h;if r%2==1 then w,h=h,w end
+   local a=candidate(spec,R(-radius+2,radius-w-1),R(-radius+2,radius-h-1),r)
+   if math.abs(a.cx)+math.abs(a.cz)>=18 and fits(a) then
+    local entry,exit
+    for _,p in ipairs(a.ports) do if p.side==(spec.reward and "S" or (spec.entry or "S")) then entry=p end;if p.side==spec.reward then exit=p end end
+    if entry then
+     local reward
+     if not spec.reward then placed=true
+     elseif exit then
+      for ci,c in ipairs(commons) do
+       if not used[ci] and c.configurable then
+        for rr=0,3 do
+         local rw,rh=c.w,c.h;if rr%2==1 then rw,rh=rh,rw end
+         for _,cp in ipairs(c.ports) do
+          local dx,dz=rot(cp.dx,cp.dz,rr)
+          if dx==-exit.dx and dz==-exit.dz then
+           local px,pz=rot(cp.x/11,cp.z/11,rr)
+           local x0=exit.x-dx*.5-px-(rw-1)/2
+           local z0=exit.z-dz*.5-pz-(rh-1)/2
+           if math.abs(x0-round(x0))<.03 and math.abs(z0-round(z0))<.03 then
+            local b=candidate(c,round(x0),round(z0),rr)
+            if fits(b,a) then
+             for _,bp in ipairs(b.ports) do
+              if bp.side==cp.side then b.active={bp} end
+             end
+             b.rewardFor=spec.name;reward=b;used[ci]=true;placed=true;break
+            end
+           end
+          end
+         end
+         if placed then break end
+        end
+       end
+       if placed then break end
+      end
+     end
+     if placed then
+      a.active={entry};commit(a)
+      if reward then
+       a.active[#a.active+1]=exit;commit(reward);rewardCount=rewardCount+1
+       private[key(exit.x,exit.z)]=true
+      end
+      break
+     end
+    end
+   end
+  end
+  if not placed then return nil,"Nao coube o desafio "..spec.name end
+ end
+ local placedCommon=rewardCount
+ for ci,spec in ipairs(commons) do
+  if placedCommon>=nc then break end
+  if not used[ci] then
+   local placed=false
+   for _=1,600 do
+    local r=R(0,3);local w,h=spec.w,spec.h;if r%2==1 then w,h=h,w end
+    local s=candidate(spec,R(-radius+2,radius-w-1),R(-radius+2,radius-h-1),r)
+    if fits(s) then
+     local ports=shuffle(s.ports,R);s.active={}
+     local n=spec.configurable and R(1,math.min(3,#ports)) or #ports
+     for i=1,n do s.active[i]=ports[i] end
+     commit(s);placedCommon=placedCommon+1;placed=true;break
+    end
+   end
+   if not placed then return nil,"Nao coube "..spec.name end
+  end
+ end
+ if placedCommon~=nc then return nil,"Acervo insuficiente para esta combinacao." end
+ local function node(x,z)
+  local k=key(x,z)
+  if not graph[k] then graph[k]={x=x,z=z,edges={},open={}} end
+  return graph[k]
+ end
+ local function edge(a,b)
+  node(a.x,a.z).edges[key(b.x,b.z)]=true;node(b.x,b.z).edges[key(a.x,a.z)]=true
+ end
+ -- Deterministic Dijkstra with a binary heap and fixed random cell costs.
+ local weights={}
+ for x=-radius,radius do for z=-radius,radius do weights[key(x,z)]=1+R()*2.4 end end
+ local function route(start,targets,onlyNew)
+  local sk=key(start.x,start.z)
+  if targets[sk] then node(start.x,start.z);return true end
+  local heap={{0,start.x,start.z}};local cost={[sk]=0};local prev={}
+  local function push(v)
+   local i=#heap+1;heap[i]=v
+   while i>1 do local p=math.floor(i/2);if heap[p][1]<=v[1] then break end;heap[i]=heap[p];i=p;heap[i]=v end
+  end
+  local function pop()
+   local first,last=heap[1],table.remove(heap)
+   if #heap>0 then
+    heap[1]=last;local i=1
+    while i*2<=#heap do local j=i*2;if j<#heap and heap[j+1][1]<heap[j][1] then j=j+1 end
+     if heap[i][1]<=heap[j][1] then break end;heap[i],heap[j]=heap[j],heap[i];i=j
+    end
+   end
+   return first
+  end
+  while #heap>0 do
+   local q=pop();local g,x,z=q[1],q[2],q[3];local k=key(x,z)
+   if g==cost[k] then
+    if targets[k] then
+     while k~=sk do local p=prev[k];edge({x=x,z=z},p);x,z=p.x,p.z;k=key(x,z) end
+     return true
+    end
+    for _,d in ipairs(D) do
+     local nx,nz=x+d[1],z+d[2];local nk=key(nx,nz)
+     if free(nx,nz) and (not onlyNew or not graph[nk] or targets[nk]) then
+      local ng=g+weights[nk]
+      if ng<(cost[nk] or math.huge) then cost[nk]=ng;prev[nk]={x=x,z=z};push({ng,nx,nz}) end
+     end
+    end
+   end
+  end
+  return false
+ end
+ node(hub[1].x,hub[1].z)
+ for i=2,#hub do if not route(hub[i],graph) then return nil,"Saida do centro bloqueada" end end
+ for _,s in ipairs(rooms) do
+  if not s.rewardFor then
+   for _,p in ipairs(s.active) do
+    if not private[key(p.x,p.z)] and not route(p,graph) then return nil,"Sala isolada: "..s.name end
+   end
+  end
+ end
+ -- Extra links turn branches into escape loops.
+ local loops=0;local cells={}
+ for x=-radius,radius do for z=-radius,radius do local n=graph[key(x,z)];if n then cells[#cells+1]=n end end end
+ local function distances(start)
+  local dist={[key(start.x,start.z)]=0};local q={start};local i=1
+  while i<=#q do local a=q[i];i=i+1;local k=key(a.x,a.z)
+   for _,d in ipairs(D) do local nk=key(a.x+d[1],a.z+d[2])
+    if graph[k].edges[nk] and not dist[nk] then dist[nk]=dist[k]+1;q[#q+1]=graph[nk] end
+   end
+  end
+  return dist
+ end
+ for _=1,100 do
+  if loops>=3 then break end
+  local a=cells[R(1,#cells)];local dist=distances(a)
+  for _,b in ipairs(shuffle(cells,R)) do
+   local man=math.abs(a.x-b.x)+math.abs(a.z-b.z)
+   if man>=3 and man<=6 and (dist[key(b.x,b.z)] or 0)>=14 then
+    if route(a,{[key(b.x,b.z)]=true},true) then loops=loops+1;break end
+   end
+  end
+ end
+ local deadends=0
+ for _,a in ipairs(shuffle(cells,R)) do
+  if deadends==4 then break end
+  local d=D[R(1,4)];local path={a};local good=true
+  for i=1,R(2,4) do
+   local x,z=a.x+d[1]*i,a.z+d[2]*i
+   if not free(x,z) or graph[key(x,z)] then good=false;break end
+   for _,v in ipairs(D) do
+    if graph[key(x+v[1],z+v[2])] and key(x+v[1],z+v[2])~=key(path[#path].x,path[#path].z) then good=false end
+   end
+   path[#path+1]={x=x,z=z}
+  end
+  if good then for i=2,#path do edge(path[i-1],path[i]) end;deadends=deadends+1 end
+ end
+ local dist=distances(hub[1])
+ for _,s in ipairs(rooms) do
+  if s.spec.kind=="Desafio" then
+   s.distance=(dist[key(s.active[1].x,s.active[1].z)] or 999)*11
+   if s.distance<(cfg.MinChallengeDistance or 176) or s.distance>(cfg.MaxChallengeDistance or 880) then return nil,"Distancia de desafio fora da faixa" end
+  end
+ end
+ for _,s in ipairs(rooms) do for _,p in ipairs(s.active) do
+  local n=node(p.x,p.z)
+  for _,d in ipairs(D) do if d[1]==-p.dx and d[2]==-p.dz then n.open[d[3]]=true end end
+ end end
+ for _,p in ipairs(hub) do
+  local n=node(p.x,p.z)
+  for _,d in ipairs(D) do if d[1]==p.dx and d[2]==p.dz then n.open[d[3]]=true end end
+ end
+ for _,n in pairs(graph) do
+  for _,d in ipairs(D) do if n.edges[key(n.x+d[1],n.z+d[2])] then n.open[d[3]]=true end end
+ end
+ return {rooms=rooms,graph=graph,occupied=occupied,private=private,hub=hub,seed=seed,loops=loops,deadends=deadends,commonCount=nc,challengeCount=nd,corridorCount=count(graph)}
+end
+return P
+
+]======]
+make(fresh,"Generator","ModuleScript").Source=[======[
+local G={}
+local storage=game:GetService("ServerStorage")
+local tags=game:GetService("CollectionService")
+local planner=require(script.Parent.Planner)
+local D={N={0,-1},L={1,0},S={0,1},O={-1,0}}
+local ORDER={"N","L","S","O"}
+local busy=false
+local function k(x,z) return x..","..z end
+local function folder(parent,name,class)
+ local f=Instance.new(class or "Folder");f.Name=name;f.Parent=parent;return f
+end
+function G.catalog()
+ local library=assert(storage:FindFirstChild("Invokyr_Salas"),"Biblioteca Invokyr_Salas ausente.")
+ local entries,skipped={},{}
+ for _,room in ipairs(library:GetChildren()) do
+  local w,h=room:GetAttribute("CelulasX"),room:GetAttribute("CelulasZ")
+  local kind=room:GetAttribute("Tipo")
+  if room:IsA("Model") and type(w)=="number" and type(h)=="number" and (kind=="Comum" or kind=="Desafio") then
+   local spec={name=room.Name,w=w,h=h,kind=kind,ports={},template=room,configurable=room:FindFirstChild("ConfigurarPortas")~=nil}
+   if room:GetAttribute("ProximaSalaRequerTotem") then spec.reward=room:GetAttribute("SaidaRecompensa") or "N" end
+   for _,a in ipairs(room:GetDescendants()) do
+    local side=a.Name:match("^Encaixe_([NSLO])$")
+    if a:IsA("Attachment") and side then
+     local p=room:GetPivot():PointToObjectSpace(a.WorldPosition)
+     if math.abs(p.Y)>.2 then error(room.Name..": encaixe fora do piso: "..side) end
+     spec.ports[#spec.ports+1]={side=side,x=p.X,z=p.Z,dx=D[side][1],dz=D[side][2]}
+    end
+   end
+   table.sort(spec.ports,function(a,b)return a.side<b.side end)
+   if #spec.ports>0 and w>0 and h>0 and w==math.floor(w) and h==math.floor(h) then entries[#entries+1]=spec
+   else skipped[#skipped+1]=room.Name.." (encaixes ou tamanho ausentes)" end
+  else skipped[#skipped+1]=room.Name.." (fora do padrao da biblioteca)" end
+ end
+ table.sort(entries,function(a,b)return a.name<b.name end)
+ return entries,skipped
+end
+local function mask(open)
+ local s="" for _,side in ipairs(ORDER) do if open[side] then s=s..side end end return s
+end
+local function rotatedMask(letters,r)
+ local o={}
+ for c in letters:gmatch('.') do
+  for i,s in ipairs(ORDER) do if c==s then o[ORDER[(i-1+r)%4+1]]=true end end
+ end
+ return mask(o)
+end
+local function archivePreviews(destination)
+ local box=storage:FindFirstChild("Invokyr_PreviasGuardadas_Gerador") or folder(storage,"Invokyr_PreviasGuardadas_Gerador")
+ if box:GetAttribute("Preparado") then return box end
+ local list={}
+ for _,p in ipairs(destination:GetChildren()) do if p:IsA("Model") and p.Name~="Atrio" and p.Name~="SalaPrincipal" then list[#list+1]=p end end
+ for _,p in ipairs(workspace:GetChildren()) do if p:IsA("Model") and p.Name:match("^Previa_") and p:GetAttribute("PecaInvokyr") then list[#list+1]=p end end
+ local baseplate=workspace:FindFirstChild("Baseplate")
+ if baseplate and baseplate:IsA("BasePart") then list[#list+1]=baseplate end
+ -- Loose demonstrations present in the supplied place are preserved out of the generated area.
+ for _,name in ipairs({"Scene","Armario","Armario2","Armario3","TribunalJustica","Invokyr_Conferencia","Invokyr_TesteMateriais2"}) do
+  local p=workspace:FindFirstChild(name);if p then list[#list+1]=p end
+ end
+ local tribunal=game:GetService("ServerScriptService"):FindFirstChild("Tribunal")
+ if tribunal then list[#list+1]=tribunal end
+ local starter=game:GetService("StarterPlayer"):FindFirstChild("StarterPlayerScripts")
+ local justiceFX=starter and starter:FindFirstChild("JusticeEffects")
+ if justiceFX then list[#list+1]=justiceFX end
+ local atrium=destination:FindFirstChild("Atrio")
+ if atrium then
+  for _,containerName in ipairs({"Visual","Colisao"}) do
+   local container=atrium:FindFirstChild(containerName)
+   if container then for _,p in ipairs(container:GetChildren()) do
+    if p.Name:match("^Fecho_Leste") or p.Name:match("^Fecho_Oeste") or p.Name:match("^COL_Fecho_") then list[#list+1]=p end
+   end end
+  end
+ end
+ for _,p in ipairs(list) do
+  local ref=folder(p,"Gerador_ParentAnterior","ObjectValue");ref.Value=p.Parent
+  p.Parent=box
+ end
+ box:SetAttribute("Preparado",true)
+ return box
+end
+function G.build(seed,options)
+ assert(not busy,"Ja existe um sorteio em andamento.");busy=true
+ local staged
+ local ok,result=pcall(function()
+  options=options or {};seed=math.floor(seed or os.time())
+  local catalog,skipped=G.catalog()
+  local kit=assert(storage:FindFirstChild("Invokyr_Corredores"),"Importe o Kit-Corredores e execute o instalador primeiro.")
+  local config=script.Parent.Config
+  local cfg={Radius=config:GetAttribute("RaioCelulas") or 24,CommonCount=config:GetAttribute("SalasComuns") or 8,
+   ChallengeCount=config:GetAttribute("Desafios") or 3,MinChallengeDistance=176,MaxChallengeDistance=880}
+  local plan,reason
+  for attempt=0,39 do
+   plan,reason=planner.generate(catalog,seed+attempt*7919,cfg)
+   if plan then break end
+   task.wait()
+  end
+  assert(plan,"Nao foi possivel sortear: "..tostring(reason))
+  local inv=assert(workspace:FindFirstChild("Invokyr"),"Invokyr ausente")
+  local mansion=assert(inv:FindFirstChild("Mansao"),"Mansao ausente")
+  local destination=assert(mansion:FindFirstChild("Salas"),"Pasta Salas ausente")
+  local atrium=assert(destination:FindFirstChild("Atrio"),"Atrio ausente")
+  local anchor=assert(atrium:FindFirstChild("AncoraEncaixes",true),"Ancora do Atrio ausente")
+  -- The supplied place has its tower at the origin and the atrium entrance at Z=-14.4853.
+  local base=anchor.CFrame*CFrame.new(0,0,14.4853)
+  local random=Random.new(plan.seed)
+  local variants={}
+  for _,p in ipairs(kit:GetChildren()) do
+   if p:IsA("Model") and p:GetAttribute("Aberturas") and p:GetAttribute("Aberturas")~="" and p.Name~="SaidaTorre" then
+    for r=0,3 do
+     local m=rotatedMask(p:GetAttribute("Aberturas"),r)
+     variants[m]=variants[m] or {};table.insert(variants[m],{p,r})
+    end
+   end
+  end
+  for _,set in pairs(variants) do table.sort(set,function(a,b)return a[1].Name..a[2]<b[1].Name..b[2] end) end
+  staged=Instance.new("Model");staged.Name="Gerada";staged:SetAttribute("InvokyrGerador",1)
+  staged:SetAttribute("Semente",plan.seed);staged:SetAttribute("SalasComuns",plan.commonCount);staged:SetAttribute("Desafios",plan.challengeCount)
+  local rooms=folder(staged,"Salas");local corridors=folder(staged,"Corredores")
+  for _,s in ipairs(plan.rooms) do
+   local room=s.spec.template:Clone();room.Name=s.name
+   for name in pairs(room:GetAttributes()) do if name:match("^Previa") then room:SetAttribute(name,false) end end
+   room:PivotTo(base*CFrame.new(s.cx*11,0,s.cz*11)*CFrame.Angles(0,-s.r*math.pi/2,0))
+   room:SetAttribute("MansaoGerada",true)
+   local angles={} for _,p in ipairs(s.active) do angles[p.side]=100 end
+   if s.spec.configurable then require(room.ConfigurarPortas)(room,angles) end
+   if s.rewardFor then
+    room:SetAttribute("RecompensaDe",s.rewardFor)
+    local points={}
+    for _,p in ipairs(room:GetDescendants()) do if p:IsA("BasePart") and tags:HasTag(p,"Invokyr_Esconderijo") then points[#points+1]=p end end
+    table.sort(points,function(a,b)return a:GetFullName()<b:GetFullName() end)
+    assert(#points>0,"Sala de recompensa sem esconderijo: "..s.name)
+    points[1]:SetAttribute("TotemObrigatorio",true)
+   end
+   room.Parent=rooms
+  end
+  local n=0
+  for x=-cfg.Radius,cfg.Radius do for z=-cfg.Radius,cfg.Radius do
+   local cell=plan.graph[k(x,z)]
+   if cell then
+    local choices=assert(variants[mask(cell.open)],"Peca de corredor ausente: "..mask(cell.open))
+    local choice=choices[random:NextInteger(1,#choices)]
+    local piece=choice[1]:Clone();piece.Name=string.format("C_%d_%d_%s",x,z,piece.Name)
+    piece:PivotTo(base*CFrame.new(x*11,0,z*11)*CFrame.Angles(0,-choice[2]*math.pi/2,0));piece.Parent=corridors
+    n=n+1;if n%40==0 then task.wait() end
+   end
+  end end
+  for _,spec in ipairs({{"AdaptadorAtrioL",22},{"AdaptadorAtrioO",-22}}) do
+   local piece=assert(kit:FindFirstChild(spec[1]),"Faltou adaptador do Atrio"):Clone()
+   piece:PivotTo(base*CFrame.new(spec[2],0,-38.5));piece.Parent=corridors
+  end
+  local old=mansion:FindFirstChild("Gerada")
+  assert(not old or old:GetAttribute("InvokyrGerador")==1,"Outro objeto usa o nome Gerada.")
+  if options.ArchivePreviews then archivePreviews(destination) end
+  if old then old.Parent=nil end
+  staged.Parent=mansion
+  if old then old:Destroy() end
+  local message=string.format("Semente %d | %d salas comuns | %d desafios | %d corredores | %d atalhos",plan.seed,plan.commonCount,plan.challengeCount,n,plan.loops)
+  print("[INVOKYR] "..message)
+  for _,s in ipairs(skipped) do warn("[INVOKYR] Nao sorteada: "..s) end
+  return {model=staged,plan=plan,message=message,skipped=skipped}
+ end)
+ busy=false
+ if not ok then if staged and not staged.Parent then staged:Destroy() end;error(result) end
+ return result
+end
+function G.prepare()
+ local inv=workspace:FindFirstChild("Invokyr")
+ local salas=inv and inv:FindFirstChild("Mansao") and inv.Mansao:FindFirstChild("Salas")
+ local atrium=salas and salas:FindFirstChild("Atrio")
+ local anchor=atrium and atrium:FindFirstChild("AncoraEncaixes",true)
+ if not anchor then return false,"Nao achei o centro fixo da mansao." end
+ local base=anchor.CFrame*CFrame.new(0,0,14.4853)
+ local roots={}
+ for _,player in ipairs(game:GetService("Players"):GetPlayers()) do
+  local char=player.Character;local root=char and char:FindFirstChild("HumanoidRootPart")
+  local hum=char and char:FindFirstChildOfClass("Humanoid")
+  if root and hum and hum.Health>0 then
+   local p=base:PointToObjectSpace(root.Position)
+   if Vector2.new(p.X,p.Z).Magnitude>12 or p.Y<0 or p.Y>17 then return false,"Todos precisam voltar para dentro da torre antes de jogar o dado." end
+   roots[#roots+1]={root,root.Anchored}
+  end
+ end
+ if busy then return false,"A mansao ainda esta sendo preparada." end
+ for _,r in ipairs(roots) do r[1].Anchored=true end
+ local ok,result=pcall(function()
+  local remotes=game:GetService("ReplicatedStorage"):FindFirstChild("Invokyr")
+  if remotes and remotes:FindFirstChild("AbrirPortas") then remotes.AbrirPortas:Fire("todas",false) end
+  task.wait(3)
+  return G.build(os.time()+math.random(1,100000),{ArchivePreviews=true})
+ end)
+ for _,r in ipairs(roots) do if r[1].Parent then r[1].Anchored=r[2] end end
+ if not ok then warn(result);return false,"Nao consegui preparar a mansao. Veja a mensagem no Output." end
+ return true,result.message
+end
+return G
+
+]======]
+if existing then existing.Name="Invokyr_Corredores_Anterior_"..os.time() end
+if bundle then bundle.Parent=storage;bundle.Name="Invokyr_Gerador_Anterior_"..os.time() end
+kit.Parent=storage;fresh.Parent=sss
+local importedBackup=make(storage,"ImportacaoCorredores_"..os.time());imported.Parent=importedBackup
+selection:Set({kit})
+print("[INVOKYR] Kit instalado: 15 pecas. Execute agora 02-Ativar-Gerador.txt para montar a mansao e ligar ao dado.")

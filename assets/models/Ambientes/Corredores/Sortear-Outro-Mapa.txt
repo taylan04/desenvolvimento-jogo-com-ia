@@ -1,0 +1,3 @@
+-- Command Bar, fora do Play. Troque o numero para experimentar outro mapa.
+assert(not game:GetService("RunService"):IsRunning(),"Fora do Play apenas. Durante o jogo, use o dado dentro da torre.")
+require(game.ServerScriptService.Invokyr_Gerador.Generator).build(48151,{ArchivePreviews=true})

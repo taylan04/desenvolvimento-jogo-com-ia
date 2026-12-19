@@ -1,0 +1,25 @@
+assert(not game:GetService("RunService"):IsRunning(),"Pare o Play antes de restaurar.")
+local storage=game:GetService("ServerStorage")
+local scripts=game:GetService("ServerScriptService")
+local backup=storage:FindFirstChild("Invokyr_ScriptsAntesDoGerador")
+if backup then
+ for _,v in ipairs(backup:GetChildren()) do
+  local s=scripts:FindFirstChild(v.Name)
+  assert(s and (s.Source==v.Instalado.Value or s.Source==v.Value),"O script "..v.Name.." foi editado depois. Restaure manualmente para preservar essas edicoes.")
+ end
+ for _,v in ipairs(backup:GetChildren()) do scripts[v.Name].Source=v.Value end
+ backup:Destroy()
+end
+local inv=workspace:FindFirstChild("Invokyr")
+local m=inv and inv:FindFirstChild("Mansao")
+local generated=m and m:FindFirstChild("Gerada")
+if generated and generated:GetAttribute("InvokyrGerador")==1 then generated:Destroy() end
+local previews=storage:FindFirstChild("Invokyr_PreviasGuardadas_Gerador")
+if previews then
+ for _,p in ipairs(previews:GetChildren()) do
+  local ref=p:FindFirstChild("Gerador_ParentAnterior")
+  if ref and ref.Value then p.Parent=ref.Value;ref:Destroy() end
+ end
+ if #previews:GetChildren()==0 then previews:Destroy() end
+end
+print("[INVOKYR] Montagem anterior restaurada. O kit permanece na biblioteca para uso futuro.")

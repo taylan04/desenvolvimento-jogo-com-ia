@@ -1,0 +1,110 @@
+-- Command Bar do Studio, fora do Play. Selecione a amostra de papel de parede importada.
+do
+assert(not game:GetService("RunService"):IsRunning(),"Pare o Play antes de aplicar.")
+local ss=game:GetService("ServerStorage")
+local kit=assert(ss:FindFirstChild("Invokyr_Corredores"),"Biblioteca de corredores ausente.")
+local mansion=workspace.Invokyr.Mansao
+local current=mansion:FindFirstChild("Gerada")
+local selected=game:GetService("Selection"):Get()
+local sample=selected[1]
+local function isSample(obj)
+ return obj and obj.Name:lower():find("amostradamascovinho",1,true)~=nil
+end
+local mesh
+if sample then
+ if sample:IsA("MeshPart") and (isSample(sample) or isSample(sample.Parent)) then mesh=sample end
+ if sample:IsA("Model") then
+  for _,obj in ipairs(sample:GetDescendants()) do
+   if obj:IsA("MeshPart") and (isSample(sample) or isSample(obj) or isSample(obj.Parent)) then mesh=obj;break end
+  end
+ end
+end
+assert(mesh,"Selecione no Explorer a amostra AmostraDamascoVinho que acabou de importar.")
+local appearance=mesh:FindFirstChildOfClass("SurfaceAppearance")
+local image=appearance and appearance.ColorMap or ""
+if image=="" then image=mesh.TextureID end
+assert(image~="" and not image:match("^rbxtemp://"),"Aguarde o envio da textura ao Roblox. Importe com texturas habilitadas.")
+local client=assert(game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild("Invokyr_Escuridao"),"Controle de escuridao ausente.")
+local code=client.Source
+local function replace(old,new)
+ local a,b=code:find(old,1,true)
+ assert(a,"O controle de luz mudou. Envie a versao atual de Invokyr_Escuridao.")
+ code=code:sub(1,a-1)..new..code:sub(b+1)
+end
+if not code:find("PapelVinhoCorredor",1,true) then
+ replace('"ExposureCompensation" }','"ExposureCompensation", "Brightness" }')
+ replace("local function escuridaoAqui(pos)","local corredorAqui, sombraCorredor = false, 0\nlocal function escuridaoAqui(pos)")
+ replace("expoSala = sala:GetAttribute", 'corredorAqui = sala:GetAttribute("PapelVinhoCorredor") == true\n                expoSala = sala:GetAttribute')
+ replace("local alvo = 0","corredorAqui = false\n    local alvo = 0")
+ replace("if atual == 0 and ultimo == 0 then return end",[[local anterior = sombraCorredor
+    sombraCorredor = math.clamp(sombraCorredor + (corredorAqui and passo or -passo),0,1)
+    local mudou = anterior ~= sombraCorredor
+    if atual == 0 and ultimo == 0 and not mudou then return end]])
+ replace("and relogio < 0.5 then return end","and relogio < 0.5 and not mudou then return end")
+ replace("local v = mistura(servidor[k], fim, atual)",[[local v
+        if k == "Brightness" then
+            v = mistura(servidor[k], math.min(servidor[k],0.035), sombraCorredor)
+        else
+            v = mistura(servidor[k], fim, atual)
+        end]])
+end
+local dirs={N=Vector3.new(0,0,-1),S=Vector3.zAxis,L=Vector3.xAxis,O=-Vector3.xAxis}
+local function wallpaper(folder,name,mid,normal,width,bottom,top)
+ local p=folder:FindFirstChild(name) or Instance.new("Part")
+ p.Name=name;p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.CastShadow=false
+ p.Material=Enum.Material.SmoothPlastic;p.Color=Color3.fromRGB(65,26,37)
+ p.Size=Vector3.new(width,top-bottom,.025)
+ local pos=mid+Vector3.yAxis*((bottom+top)/2)+normal*.037
+ p.CFrame=CFrame.lookAt(pos,pos+normal)
+ local t=p:FindFirstChildOfClass("Texture") or Instance.new("Texture")
+ t.Name="Damasco";t.Face=Enum.NormalId.Front;t.Texture=image
+ t.StudsPerTileU=7;t.StudsPerTileV=7;t.Parent=p;p.Parent=folder
+end
+local function apply(piece)
+ if not piece:IsA("Model") then return 0 end
+ local opens=piece:GetAttribute("Aberturas")
+ if type(opens)~="string" then return 0 end
+ local base=piece:GetPivot()
+ local folder=piece:FindFirstChild("PapelDeParedeVinho") or Instance.new("Folder")
+ folder.Name="PapelDeParedeVinho";folder.Parent=piece
+ if opens~="" then
+  for side,dir in pairs(dirs) do
+   if not opens:find(side,1,true) then
+    wallpaper(folder,side,base:PointToWorldSpace(dir*4.5),-base:VectorToWorldSpace(dir),10.97,3.29,11.99)
+   end
+  end
+ elseif piece:FindFirstChild("Colisao") then
+  for _,wall in ipairs(piece.Colisao:GetChildren()) do
+   if wall:IsA("BasePart") and math.abs(wall.Size.Y-12)<.04 and wall.Size.Z<1 then
+    local normal=wall.CFrame.LookVector
+    if (base.Position-wall.Position):Dot(normal)<0 then normal=-normal end
+    local mid=wall.Position+normal*(wall.Size.Z/2)-Vector3.yAxis*(wall.Size.Y/2)
+    local endWall=wall.Name=="COL_9" or wall.Name=="COL_10"
+    wallpaper(folder,wall.Name,mid,normal,wall.Size.X-.02,endWall and .015 or 3.5,11.99)
+   end
+  end
+ end
+ piece:SetAttribute("PapelVinhoCorredor",true)
+ piece:SetAttribute("Escuridao",.995)
+ piece:SetAttribute("Exposicao",-.65)
+ for _,obj in ipairs(piece:GetDescendants()) do
+  if obj:IsA("PointLight") or obj:IsA("SpotLight") or obj:IsA("SurfaceLight") then
+   obj.Brightness=math.min(obj.Brightness,.12)
+   obj.Range=math.min(obj.Range,6)
+   obj.Shadows=true
+  end
+ end
+ return #folder:GetChildren()
+end
+local history=game:GetService("ChangeHistoryService")
+history:SetWaypoint("Antes do papel de parede vinho")
+if code~=client.Source then client.Source=code end
+local count=0
+for _,piece in ipairs(kit:GetChildren()) do count=count+apply(piece) end
+if current and current:FindFirstChild("Corredores") then
+ for _,piece in ipairs(current.Corredores:GetChildren()) do count=count+apply(piece) end
+end
+if sample:IsDescendantOf(workspace) and (isSample(sample) or sample==mesh) then sample.Parent=ss end
+history:SetWaypoint("Corredores com damasco vinho")
+print(("[INVOKYR] Damasco vinho aplicado em %d paineis. Iluminacao dos corredores ajustada."):format(count))
+end

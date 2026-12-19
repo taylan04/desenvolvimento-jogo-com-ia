@@ -1,0 +1,65 @@
+-- Instalacao para a versao do Jogo-V2 inspecionada em 26/11/2026.
+assert(not game:GetService("RunService"):IsRunning(),"Pare o Play antes de ativar.")
+local sss=game:GetService("ServerScriptService")
+local storage=game:GetService("ServerStorage")
+local bundle=assert(sss:FindFirstChild("Invokyr_Gerador"),"Execute primeiro 01-Instalar-Kit.txt.")
+local board=assert(sss:FindFirstChild("Invokyr_Tabuleiro"),"Script do tabuleiro ausente.")
+local totems=assert(sss:FindFirstChild("Invokyr_Totens"),"Script dos totens ausente.")
+local oldBoard,oldTotems=board.Source,totems.Source
+local boardNeedle='elseif estado == "Pronto" then'
+local boardInsert=[====[
+elseif estado == "Pronto" then
+        -- INVOKYR_GERADOR_V1: bloqueia concorrencia e espera a montagem antes de rolar.
+        if tab:GetAttribute("GerandoMansao") then return end
+        tab:SetAttribute("GerandoMansao",true);texto(nil)
+        local called,ready,reason=pcall(function()
+            return require(game:GetService("ServerScriptService").Invokyr_Gerador.Generator).prepare()
+        end)
+        tab:SetAttribute("GerandoMansao",false)
+        if not called or not ready then
+            texto("Jogar o dado")
+            msg:FireAllClients(called and reason or "Falha ao preparar a mansao. Veja o Output.",5)
+            if not called then warn(ready) end
+            return
+        end
+]====]
+local filterNeedle='if p:IsA("BasePart") and p:IsDescendantOf(workspace) then table.insert(t, p) end'
+local filterInsert=[====[
+if p:IsA("BasePart") and p:IsDescendantOf(workspace) then
+            -- INVOKYR_GERADOR_V1: sorteia apenas esconderijos da mansao ativa.
+            local inv=workspace:FindFirstChild("Invokyr")
+            local active=inv and inv:FindFirstChild("Mansao") and inv.Mansao:FindFirstChild("Gerada")
+            if not active or p:IsDescendantOf(active) then table.insert(t,p) end
+        end
+]====]
+local priorityNeedle='local tipos = {}'
+local priorityInsert=[====[
+-- INVOKYR_GERADOR_V1: um totem em cada sala de recompensa, antes do sorteio restante.
+    local ordered={}
+    for _,p in ipairs(pontos) do if p:GetAttribute("TotemObrigatorio") then ordered[#ordered+1]=p end end
+    for _,p in ipairs(pontos) do if not p:GetAttribute("TotemObrigatorio") then ordered[#ordered+1]=p end end
+    pontos=ordered
+    local tipos = {}
+]====]
+local function once(source,needle,replacement)
+ local a,b=source:find(needle,1,true)
+ assert(a and not source:find(needle,b+1,true),"O script mudou. A ativacao parou sem alterar seus scripts: "..needle)
+ return source:sub(1,a-1)..replacement..source:sub(b+1)
+end
+local newBoard,newTotems=oldBoard,oldTotems
+if not oldBoard:find("INVOKYR_GERADOR_V1",1,true) then newBoard=once(oldBoard,boardNeedle,boardInsert) end
+if not oldTotems:find("INVOKYR_GERADOR_V1",1,true) then
+ newTotems=once(once(oldTotems,filterNeedle,filterInsert),priorityNeedle,priorityInsert)
+end
+local result=require(bundle.Generator).build(20261126,{ArchivePreviews=true})
+local backup=storage:FindFirstChild("Invokyr_ScriptsAntesDoGerador")
+if not backup then
+ backup=Instance.new("Folder");backup.Name="Invokyr_ScriptsAntesDoGerador";backup.Parent=storage
+ for _,entry in ipairs({{board,oldBoard,newBoard},{totems,oldTotems,newTotems}}) do
+  local previous=Instance.new("StringValue");previous.Name=entry[1].Name;previous.Value=entry[2];previous.Parent=backup
+  local current=Instance.new("StringValue");current.Name="Instalado";current.Value=entry[3];current.Parent=previous
+ end
+end
+board.Source=newBoard;totems.Source=newTotems
+game:GetService("Selection"):Set({result.model})
+print("[INVOKYR] "..result.message..". Inicie Play Here dentro da torre. Cada jogada sorteia outra mansao.")

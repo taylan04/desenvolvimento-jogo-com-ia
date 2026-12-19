@@ -1,0 +1,49 @@
+﻿CORREDORES E GERADOR â€” INVOKYR
+Preparado usando o Jogo-V2.rbxl enviado em 26/11/2026. O arquivo original nao foi alterado.
+
+COMO INSTALAR
+1. Extraia este ZIP. Abra seu Jogo-V2 no Roblox Studio e pare o Play.
+2. Importe Kit-Corredores.glb como Model, unidade Stud, escala 1. Preserve todas as malhas separadas e a hierarquia. Os pequenos marcadores embaixo das pecas sao usados somente para calibracao.
+3. Selecione a raiz inteira da importacao. Abra 01-Instalar-Kit.txt, copie TUDO e execute na Command Bar do Studio.
+4. Abra 02-Ativar-Gerador.txt, copie TUDO e execute na Command Bar. Aguarde aparecer a mensagem de conclusao no Output. Esse passo ja monta um mapa para voce olhar.
+5. Posicione a camera dentro da torre e use Play Here. Abra o tabuleiro e jogue o dado. As portas ficam fechadas durante a preparacao; outra mansao e sorteada antes da exploracao.
+
+Os arquivos .txt sao comandos de instalacao: nao coloque como Script dentro do Workspace. Planner.lua e Generator.lua sao copias para consulta; o instalador ja cria os ModuleScripts corretamente.
+O .blend contem as 15 pecas e uma passagem montada para visualizar. A colecao "Previa - nao exportar" e apenas demonstracao.
+
+O QUE VEM NO KIT
+4 retos: lambril, passadeira, reboco gasto/raizes e console.
+2 curvas, 2 juncoes T, 1 cruzamento e 3 becos.
+1 saida de torre e 2 adaptadores laterais do Atrio.
+Madeira escura, reboco envelhecido, molduras, arandelas fracas e colisao separada da decoracao.
+Pecas comuns: 11 x 11 studs, passagem de 9 studs e teto a 12. Os consoles ficam junto a parede, fora da faixa central. Sem musica.
+Todos os modelos do kit ficam abaixo de 3.000 triangulos por peca. Texturas e normais reaproveitam o acabamento do Atrio.
+
+COMO O SORTEIO FUNCIONA
+8 salas comuns e 3 desafios por mapa, sem repetir uma mesma sala no sorteio. As salas de recompensa contam dentro das 8 comuns.
+O centro (torre + Atrio) permanece fixo. Posicoes, rotacoes, corredores, becos, atalhos e variantes de decoracao mudam com a semente.
+O acervo e lido de ServerStorage > Invokyr_Salas; o instalador nao precisa reimportar as salas existentes.
+Somente modelos com Tipo, CelulasX/CelulasZ e Encaixe_N/S/L/O entram no sorteio. A Galeria_Variantes e a Justica do arquivo enviado ainda nao seguem esse formato completo e ficam fora desta versao. Elas sao preservadas. O Output lista entradas da biblioteca ignoradas.
+O salao da Bailarina usa seu tamanho real de 7 x 24 celulas. O terreno de sorteio foi ampliado em relacao ao desenho antigo para comporta-lo.
+Roleta e Vigia recebem uma sala comum com totem depois da saida norte. A unica porta habilitada nessa sala aponta de volta para o desafio. A ligacao nao participa da rede publica de corredores.
+O sistema de totens foi ajustado para priorizar esses pontos obrigatorios e usar somente os esconderijos do mapa atual. Preserva coleta, entrega e maldicoes existentes.
+As portas comuns usadas no mapa ficam abertas; as vagas nao usadas recebem os paineis existentes das salas. Portas de desafio continuam controladas pelos respectivos minigames.
+A troca exige todos os jogadores vivos dentro da torre. Durante a montagem, eles ficam imoveis por alguns segundos; nao sao teleportados de volta a forca. Se alguem estiver fora, a jogada avisa e espera o grupo voltar.
+
+ORGANIZACAO E RESTAURACAO
+A montagem fica em Workspace > Invokyr > Mansao > Gerada.
+O kit fica em ServerStorage > Invokyr_Corredores.
+Configuracoes ficam em ServerScriptService > Invokyr_Gerador > Config: SalasComuns=8, Desafios=3, RaioCelulas=24.
+As previas antigas, objetos soltos de demonstracao, Tribunal antigo e Baseplate ficam guardados em ServerStorage > Invokyr_PreviasGuardadas_Gerador. O Baseplate precisa sair da area para nao tampar o abismo da Roleta. Os paineis que fechavam as saidas laterais do Atrio tambem sao guardados.
+Os scripts do tabuleiro e dos totens recebem uma copia anterior em Invokyr_ScriptsAntesDoGerador.
+Para desfazer, pare o Play e execute 03-Restaurar-Montagem-Anterior.txt na Command Bar. Ele restaura posicoes, pais dos objetos e os dois scripts anteriores. O kit permanece guardado para uso futuro.
+Se esses dois scripts tiverem sido editados depois da instalacao, a restauracao para e avisa para nao apagar as edicoes novas.
+Para visualizar outro sorteio fora do Play, use Sortear-Outro-Mapa.txt. Durante a partida, use o dado.
+
+VERIFICACAO
+O planejador real foi executado em 100 sementes: conectividade, ausencia de sobreposicao de salas/corredores, isolamento das recompensas e reproducibilidade da mesma semente. Foram usadas as posicoes dos encaixes extraidas do .rbxl enviado.
+Malhas, texturas embutidas, limites de triangulos, colisores, aberturas e sintaxe dos instaladores foram conferidos. A integracao foi conferida contra os scripts extraidos do seu arquivo.
+Ainda e necessario testar em Play no Roblox Studio: importacao de meshes, desempenho, percurso com avatar, minigames e multiplayer. Os testes locais nao substituem essa etapa. Se houver erro, envie o texto vermelho do Output e em qual passo ocorreu.
+A distancia calculada para os desafios considera a rede de corredores; atalhos por dentro de salas podem reduzir o percurso. Esta primeira versao nao reproduz as distancias exatas dos tres desenhos antigos.
+
+Referencias tecnicas: https://create.roblox.com/docs/reference/engine/classes/PVInstance e https://create.roblox.com/docs/reference/engine/classes/Instance
