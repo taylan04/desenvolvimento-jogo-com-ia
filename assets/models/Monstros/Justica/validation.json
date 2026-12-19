@@ -1,0 +1,17 @@
+{
+  "changed_meshes": [
+    "Cabeca",
+    "MaoDireita"
+  ],
+  "original_glb_sha256": "8f29ac592c1c5025efe9fb1f7acf7d1f1a9de6f98de33177bc856f6a3122b977",
+  "mapping_max_error": 0,
+  "source_normal_min_dot": 0.9999998323619366,
+  "other_binary_data_unchanged": true,
+  "reimport_max_errors": {
+    "Cabeca": 0.0,
+    "MaoDireita": 0.0
+  },
+  "reimport_passed": true,
+  "glb_bytes": 2789364,
+  "studio_import_tested": false
+}

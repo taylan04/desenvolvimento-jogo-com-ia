@@ -1,0 +1,31 @@
+{
+  "bounds_min": [
+    -9.274999618530273,
+    -8.675000190734863,
+    -0.42000001668930054
+  ],
+  "bounds_max": [
+    9.274999618530273,
+    8.675000190734863,
+    11.524999618530273
+  ],
+  "mesh_objects": 592,
+  "source_triangles": 236484,
+  "studio_tested": false,
+  "lua_parser_available": false,
+  "glb_meshes": 592,
+  "glb_triangles": 236483,
+  "triangulation_differences": [
+    {
+      "object": "Estatua_Cabelo",
+      "source": 18500,
+      "export": 18499,
+      "modifiers": []
+    }
+  ],
+  "max_primitive_triangles": 19000,
+  "finite_vertices": true,
+  "degenerate_source_triangles": 720,
+  "reimport_triangles": 236483,
+  "glb_reimport_passed": true
+}

@@ -1,0 +1,106 @@
+INVOKYR — SALA DA JUSTIÇA
+
+ENTREGA
+Sala_da_Justica.blend: sala completa editável, com a estátua aprovada ampliada.
+Sala_da_Justica.glb: arquitetura, decoração e estátua para importar no Studio.
+Instalar_Tribunal.lua: instalação de colisões, marcadores, luzes e scripts.
+TESTAR_NO_STUDIO.lua: leva os personagens até a entrada durante Play.
+roblox/: fontes dos scripts, incluindo o adaptador de produção.
+audio/: três sons originais em WAV, sem dependência de música de terceiros.
+renders/: prévias reais do modelo renderizadas no Blender.
+
+INSTALAÇÃO
+1. Abra uma cópia do seu projeto no Roblox Studio, fora do modo Play.
+2. Importe Sala_da_Justica.glb pelo importador 3D. Importe como um Model completo
+   e mantenha os nomes das peças. Não mova nem gire as peças individualmente.
+3. Selecione o Model completo importado no Explorer.
+4. Abra Instalar_Tribunal.lua, copie seu conteúdo para a Command Bar e execute.
+   O instalador posiciona a sala em (0, 0, 350) studs. Se essa região estiver
+   ocupada, altere a variável origin no início do instalador antes de executar.
+   A escala é calculada pela largura da arquitetura: aproximadamente 66 studs.
+5. Não execute o instalador novamente sobre a mesma instalação. Ele interrompe
+   ao encontrar TribunalJustica, para evitar duplicar ou apagar seu trabalho.
+6. O instalador mantém esta sala carregada com ModelStreamingMode=Persistent,
+   para os efeitos terem acesso à cabeça, balança e marcadores com streaming ativo.
+   Confira consumo de memória e desempenho no celular junto ao restante do mapa.
+   Tribunal_Scripts.rbxmx é uma cópia alternativa dos scripts para consulta;
+   não a instale junto com Instalar_Tribunal.lua, que já cria esses scripts.
+
+TESTE SOLO OU MULTIJOGADOR
+1. Inicie Play. No contexto SERVER da Command Bar, execute TESTAR_NO_STUDIO.lua.
+   Alternativa em um projeto vazio: habilite o SpawnLocation InicioDemo antes
+   de iniciar Play. Ele fica desabilitado por padrão para preservar seu spawn.
+2. Ao chegar à entrada, começa uma demonstração. Em teste solo, dois avatares
+   simulados mostram os efeitos da cura e um voluntário demonstra dividir o fardo.
+3. As falas aparecem no ar. Aproxime-se de um pedestal e pressione E, X no controle
+   ou toque/clique no texto. Uma decisão expira após 30 segundos sem punição.
+4. O grupo retorna ao ponto anterior ao evento. Há um intervalo de 45 segundos
+   entre demonstrações; elas alternam os três cenários.
+5. Teste com dois jogadores pelo modo Server & Clients para verificar voluntariado:
+   o julgado aceita a provação e outro jogador pode oferecer ajuda em 8 segundos.
+6. A demonstração é permitida SOMENTE no Studio. Em produção, não existe histórico
+   fictício, nem convite automático ao entrar. DemoEnabled pode ser desativado.
+
+REGRAS IMPLEMENTADAS
+- Receber misericórdia: cura pessoal. Oferecer: cura dos demais integrantes.
+- Aceitar um fardo: custo voluntário de 10 de vida, nunca fatal. Um voluntário
+  pode dividir em 5 para cada um. Ninguém aceita uma penalidade por outro jogador.
+- Recusar ou deixar o prazo acabar: encerra sem penalidade.
+- Sem evidência suficiente: apresentação neutra; não inventa acusações.
+- Apenas ações confirmadas no servidor são registradas. Eventos repetidos têm ID
+  único e são ignorados; há limite de 100 registros por jogador por partida.
+- Morte ou saída do julgado cancela o encontro; a sala e o grupo são liberados.
+- Partida encerrada: chamar EndMatch limpa o histórico e cancela seu julgamento.
+
+LIGAÇÃO COM O JOGO REAL
+O projeto encontrado em Downloads/Jogo tem um BoardService que lança o dado,
+abre uma porta e avança o turno. Ele ainda não contém um evento de tribunal nem
+um histórico de curas/resgates. Esses arquivos existentes NÃO foram sobrescritos.
+
+Use roblox/IntegrationExample.luau como ModuleScript no servidor:
+  Adapter.MatchStarted(matchId, party)
+  Adapter.HealConfirmed(matchId, transactionId, healer, recipient, actualHealth)
+  Adapter.ReviveConfirmed(matchId, transactionId, rescuer, recipient)
+  Adapter.LandedOnJustice(matchId, party, currentPlayer, caseId, onFinished)
+  Adapter.MatchEnded(matchId)
+
+No BoardService, antes de processar uma nova rolagem, rejeite jogadores com o
+atributo InJusticeTrial=true. Ao cair na casa da Justiça, chame LandedOnJustice
+e avance o turno dentro de onFinished; não avance o turno duas vezes. Determine
+a casa da Justiça pela progressão do tabuleiro do seu jogo, não por qualquer 6.
+Chame HealConfirmed somente DEPOIS de consumir o item e aplicar a cura no servidor.
+Chame ReviveConfirmed somente DEPOIS de confirmar o resgate no servidor. Não ligue
+RecordAction diretamente a um RemoteEvent recebido do cliente.
+O adaptador precisa ser chamado pelos serviços reais: colocar o arquivo no
+projeto, sozinho, não detecta automaticamente as ações dos jogadores.
+
+EFEITOS E ÁUDIO
+Texto no mundo com fonte serifada, aparição gradual e fumaça. Escolhas suspensas
+sobre os pedestais, sem painel central no HUD. Cabeça se inclina, balança inclina
+suavemente, luzes escurecem na chegada e pulsam na sentença.
+Os sons precisam ser importados na SUA conta/grupo e ter permissão para o jogo.
+Após publicar cada WAV, preencha SoundId nos objetos em TribunalJustica.Palavras:
+  AmbienteAudio <- Ambiente.wav (loop)
+  CorrentesAudio <- Correntes.wav
+  SentencaAudio <- Sentenca.wav
+Enquanto os IDs estiverem vazios, os scripts funcionam silenciosamente. Não há
+IDs de áudio inventados nem dependência de assets privados de terceiros.
+A espada mantém a pose aprovada; não foi incluída animação de braço/espada.
+
+VERIFICAÇÃO E LIMITES
+Modelo renderizado no Blender; geometria GLB reimportada e conferida. Relatório
+em validation.json. Não houve execução dos scripts no Roblox Studio nesta sessão.
+O render é uma prévia do Blender: iluminação e materiais precisam de conferência
+no motor do jogo e nos dispositivos-alvo. O efeito de texto foi recriado seguindo
+o estilo pedido; não foi encontrado um script equivalente de fumaça nas cópias
+da interface principal que estavam disponíveis.
+
+Checklist no Studio: importar sem erros; atravessar a entrada; executar três
+escolhas; testar recusa/tempo limite; morrer durante o encontro; sair durante o
+encontro; testar voluntário com dois clientes; confirmar retorno e porta aberta;
+validar em celular; testar rolagem bloqueada durante InJusticeTrial.
+
+Documentação oficial consultada:
+https://create.roblox.com/docs/studio/importer
+https://create.roblox.com/docs/reference/engine/classes/BillboardGui
+https://create.roblox.com/docs/scripting/security/client-server-boundary

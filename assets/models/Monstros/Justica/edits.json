@@ -1,0 +1,25 @@
+{
+  "changed_objects": [
+    "Cabeca",
+    "MaoDireita"
+  ],
+  "unchanged_objects": [
+    "Corpo",
+    "Cabelo",
+    "Venda",
+    "MaoEsquerda",
+    "Corpete",
+    "Saia",
+    "Espada",
+    "Balanca",
+    "Pratos",
+    "Correntes_Externa",
+    "Correntes_Interna",
+    "Colar",
+    "Base"
+  ],
+  "vertex_counts_preserved": true,
+  "materials_preserved": true,
+  "original_blend_sha256": "40448f2be4ce3781ec9b7430150247a99ac798af00f60510a03e5982b28c0a5b",
+  "head_max_displacement": 0.010041460122064999
+}

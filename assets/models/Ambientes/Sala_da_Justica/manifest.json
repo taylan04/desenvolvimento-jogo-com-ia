@@ -1,0 +1,90 @@
+{
+  "audio/Ambiente.wav": {
+    "bytes": 529244,
+    "sha256": "827b50229f1117180955cf0351462deccff599f8afaffea6ed123a0a283ab304"
+  },
+  "audio/Correntes.wav": {
+    "bytes": 88244,
+    "sha256": "93d2c5f212b1339799e1216bfb5e8d80bc7a6583c8287443de2995f4eebb31f3"
+  },
+  "audio/Sentenca.wav": {
+    "bytes": 176444,
+    "sha256": "4cb4363b29f5e6bf76809eb63ff18de4b211ea828a32ee2d9e88c0994296dc00"
+  },
+  "colliders.json": {
+    "bytes": 2477,
+    "sha256": "084197c3fcee797f455d40ac22278c239ce82fa2082c0a2584ad654d1e9b2e84"
+  },
+  "COMECE_AQUI.txt": {
+    "bytes": 6678,
+    "sha256": "60b004d4f96c29951b0f126ad19c4b670a6f3f286af3a49177d395b9f8c276f9"
+  },
+  "Instalar_Tribunal.lua": {
+    "bytes": 24900,
+    "sha256": "9f2d913bdbb6f4bb91e4faaceac43320cf6a9cefe1f9d5f41a856ddd7f23940f"
+  },
+  "renders/tribunal.png": {
+    "bytes": 1759461,
+    "sha256": "bf4f4da88704b4fc4d465a067495379bce0de3195e5096652577054bfc9db1ae"
+  },
+  "renders/visao_geral.png": {
+    "bytes": 1261991,
+    "sha256": "2ba5d17cdd42405a3a5b1e4fe0a35bc00b32aaefce97ba25456c4273f366f690"
+  },
+  "roblox/IntegrationExample.luau": {
+    "bytes": 1050,
+    "sha256": "8a9bbcf5501934faba3cb39ae6834668da2097eda1ad642f9cb6080467f5bdce"
+  },
+  "roblox/JusticeBootstrap.server.luau": {
+    "bytes": 1155,
+    "sha256": "0b5e3ea9dd33a359c039b7f142eebfed8583c145c7c460f5f5f8afb5d5c41c75"
+  },
+  "roblox/JusticeEffects.client.luau": {
+    "bytes": 6071,
+    "sha256": "1b0f3da6881d2c45f0462e519a43556f01b8c8527fe8796a9df2b150b7198549"
+  },
+  "roblox/JusticeService.luau": {
+    "bytes": 9081,
+    "sha256": "0e558dcd5e6576f59076125a0a8150c0a10b8574f4d2ddcf40e48cafebfed947"
+  },
+  "Sala_da_Justica.blend": {
+    "bytes": 4642751,
+    "sha256": "de3e88371a9572298147ae73e0ba518a98c39b85a297c5938990c39eae825d7b"
+  },
+  "Sala_da_Justica.glb": {
+    "bytes": 7769524,
+    "sha256": "7cf7514aca33f971f127e70154518136dbf361b092f67bdc1d367c5864df191d"
+  },
+  "scripts/audio.py": {
+    "bytes": 1032,
+    "sha256": "3815920247499707b6f52d13c12e6378ba1bb0702013a2bcdb2197ad075457ed"
+  },
+  "scripts/build.py": {
+    "bytes": 8445,
+    "sha256": "e49cd12df640b4b45976eab7a6acfdfc91f985cc5eaacb68f9c4e720fff5c6c1"
+  },
+  "scripts/delivery.py": {
+    "bytes": 1290,
+    "sha256": "e902c24c58faefb0d31ff3c3f97f722aaa31b46e4a30a0ea4fbf198a98e55e6b"
+  },
+  "scripts/package.py": {
+    "bytes": 6580,
+    "sha256": "85d0e58226b5e10ee10c20ab60c40b98966e988d5d783a9a2489409800f79e4f"
+  },
+  "scripts/validate.py": {
+    "bytes": 2923,
+    "sha256": "9deaa69d78bb4b6083f05df38394ce3e599388e38126c27394ea5c7667fb1998"
+  },
+  "TESTAR_NO_STUDIO.lua": {
+    "bytes": 466,
+    "sha256": "47ed37999c7c7757eeff778c9841d143ebbcd31f5c078802e3566477052d1347"
+  },
+  "Tribunal_Scripts.rbxmx": {
+    "bytes": 17290,
+    "sha256": "6cf922c68623d0390d1d304f020b01a2610eb3d04d3cf97697f4de5860fd7369"
+  },
+  "validation.json": {
+    "bytes": 696,
+    "sha256": "d80fcaa2092ac25a6124c5a86e0d57ca10c61b047facf79a95347a9cf5cf93a3"
+  }
+}

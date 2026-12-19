@@ -1,0 +1,31 @@
+ESTÁTUA DA JUSTIÇA — AJUSTES LOCALIZADOS
+
+Arquivos finais:
+Estatua_Justica_Ajustada.blend
+Estatua_Justica_Ajustada.glb
+
+Trabalho feito a partir de estatua_justica.blend e estatua_justica.glb fornecidos
+pelo usuário nesta solicitação. Os arquivos originais foram preservados.
+
+Cabeça: maior projeção do nariz, ponta discretamente elevada, menor projeção
+dos lábios, contorno mandibular refinado e redução do volume sob o queixo.
+Mão elevada: pequena flexão do punho, com transições suaves. A base do punho
+e os dedos em contato com a argola conservam suas posições.
+
+Somente Cabeca e MaoDireita tiveram vértices alterados. Nenhuma peça foi
+reconstruída. A quantidade de vértices e a topologia foram mantidas.
+Vestido, corpo, cabelo, venda, espada, balança, correntes, base e materiais
+permanecem como no arquivo recebido.
+
+O GLB foi atualizado diretamente nas posições e normais dessas duas malhas.
+Os demais dados binários permaneceram idênticos ao GLB original. O arquivo
+resultante foi reimportado no Blender e suas posições conferidas com o .blend.
+Relatórios: edits.json e validation.json. Não houve teste no Roblox Studio.
+
+Prévias na pasta renders:
+antes_frente.png / depois_frente.png
+antes_perfil.png / depois_perfil.png
+antes_tres_quartos.png / depois_tres_quartos.png
+antes_mao.png / depois_mao.png
+As vistas em cinza servem para conferir a escultura sem reflexos do bronze;
+esse material de inspeção não foi salvo nos arquivos finais.
